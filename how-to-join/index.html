@@ -26,7 +26,7 @@
 .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:stretch;margin-bottom:24px}
 .grid .panel:last-child{display:flex;flex-direction:column}
 .grid .panel:last-child .note{margin-top:auto;padding-top:16px}
-.grid[hidden]{display:none}
+.grid[hidden],#bedrock[hidden]{display:none}
 ol{padding-left:22px}
 ol li{margin-bottom:12px}
 h2{font-size:20px;margin-bottom:12px}
@@ -38,6 +38,19 @@ dd{margin:0;text-align:right;font-weight:600}
 .go img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
 .go h2{margin-bottom:10px}
 .go p{color:#d9d3e6}
+.pick{margin:0 0 10px;text-align:center;color:var(--muted)}
+.devs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 22px}
+.devs button{padding:8px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:15px;font-weight:600}
+.devs button:hover{color:var(--text)}
+.devs button.on{border-color:var(--pink);color:var(--text);box-shadow:inset 0 0 0 1px var(--pink)}
+h3{font-size:16px;margin:18px 0 8px}
+.lead{color:#d9d3e6;margin-bottom:6px}
+.need{padding-left:22px;color:#d9d3e6}
+.need li{margin-bottom:6px}
+.warn{margin:14px 0 4px;padding:12px 16px;border:1px solid rgba(252,208,92,.45);border-radius:12px;background:rgba(252,208,92,.07);color:#f3e6c4;font-size:15px}
+.app{display:block;width:100%;height:auto;margin:4px 0 2px;border-radius:14px;border:1px solid var(--line)}
+.btn.ghost{align-self:flex-start;margin-top:16px;background:var(--bg);color:var(--text);border:1px solid var(--line);box-shadow:none}
+#dev-console .panel:last-child .note,#dev-switch .panel:last-child .note{margin-top:16px;padding-top:0}
 .stuck{margin-bottom:0;text-align:center}
 .stuck p{margin:6px 0 16px;color:var(--muted)}
 @media(max-width:800px){.grid,.go{grid-template-columns:1fr}.go{gap:18px}.tabs button{padding:9px 14px 7px;font-size:13px;white-space:nowrap}}
@@ -113,35 +126,107 @@ dd{margin:0;text-align:right;font-weight:600}
     <div class="panel">
       <h2>Windows, macOS and Linux</h2>
       <ol>
-        <li>Open Minecraft Java Edition on version 26.2.</li>
+        <li>Open Minecraft Java Edition on version <b>26.2</b> or <b>26.3</b>.</li>
         <li>Click <b>Multiplayer</b>, then <b>Add Server</b>.</li>
         <li>Name it whatever you like and enter <code>jes.earth</code> as the address.</li>
         <li>Click <b>Done</b> and join the server from your list.</li>
       </ol>
-      <p class="note"><b>Red X or can't connect?</b> It's usually an outdated game. Check that your launcher is on 26.2.</p>
+      <p class="note"><b>Red X or can't connect?</b> It's usually an outdated game. Check that your launcher is on 26.2 or 26.3.</p>
     </div>
     <div class="panel">
       <h2>At a glance</h2>
-      <dl><dt>Address</dt><dd>jes.earth</dd><dt>Port</dt><dd>Default</dd><dt>Version</dt><dd>26.2</dd><dt>Mods</dt><dd>None needed</dd></dl>
+      <dl><dt>Address</dt><dd>jes.earth</dd><dt>Port</dt><dd>Default</dd><dt>Version</dt><dd>26.2 or 26.3</dd><dt>Mods</dt><dd>None needed</dd></dl>
     </div>
   </section>
 
-  <section class="grid" id="bedrock" hidden>
-    <div class="panel">
-      <h2>Windows, mobile and console</h2>
-      <ol>
-        <li>Open Minecraft on your device.</li>
-        <li>Go to <b>Play</b>, open the <b>Servers</b> tab and choose <b>Add Server</b>.</li>
-        <li>Name it whatever you like and enter <code>jes.earth</code> as the address.</li>
-        <li>Enter <code>19132</code> as the port.</li>
-        <li>Save it, find it in your server list and join.</li>
-      </ol>
-      <p class="note"><b>On Xbox, PlayStation or Switch?</b> Consoles hide the Add Server option. Ask in our Discord and we'll help you get in.</p>
+  <section id="bedrock" hidden>
+    <p class="pick">What are you playing on?</p>
+    <div class="devs" role="tablist">
+      <button class="on" type="button" data-dev="dev-phone">Phone, tablet or PC</button>
+      <button type="button" data-dev="dev-console">Xbox or PlayStation</button>
+      <button type="button" data-dev="dev-switch">Nintendo Switch</button>
     </div>
-    <div class="panel">
-      <h2>At a glance</h2>
-      <dl><dt>Address</dt><dd>jes.earth</dd><dt>Port</dt><dd>19132</dd><dt>Version</dt><dd>Latest</dd><dt>Add-ons</dt><dd>None needed</dd></dl>
-      <p class="note">In-game, Bedrock names start with <code>_</code>. Use that name in the store.</p>
+
+    <div class="grid" id="dev-phone">
+      <div class="panel">
+        <h2>Phone, tablet or Windows PC</h2>
+        <ol>
+          <li>Open Minecraft on your device.</li>
+          <li>Tap <b>Play</b>, then open the <b>Servers</b> tab.</li>
+          <li>Scroll down and tap <b>Add Server</b>.</li>
+          <li>Server name: anything you like, for example <b>JES</b>.</li>
+          <li>Server address: <code>jes.earth</code></li>
+          <li>Port: <code>19132</code></li>
+          <li>Tap <b>Save</b>, then tap JES in your server list to join.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h2>At a glance</h2>
+        <dl><dt>Address</dt><dd>jes.earth</dd><dt>Port</dt><dd>19132</dd><dt>Version</dt><dd>Latest</dd><dt>Add-ons</dt><dd>None needed</dd></dl>
+        <p class="note">In-game, Bedrock names start with <code>_</code>. Use that name in the store.</p>
+      </div>
+    </div>
+
+    <div class="grid" id="dev-console" hidden>
+      <div class="panel">
+        <h2>Xbox or PlayStation</h2>
+        <p class="lead">Consoles have no <b>Add Server</b> button. To get around that, you use a free phone app called <b>BedrockTogether</b>. It makes JES show up on your console as a local world, then sends you straight to the server.</p>
+        <h3>You need</h3>
+        <ul class="need">
+          <li>Your Xbox or PlayStation with Minecraft, fully updated</li>
+          <li>A phone or tablet (iPhone, iPad or Android) with the free <b>BedrockTogether</b> app</li>
+          <li>Your console and your phone on the <b>same Wi-Fi</b></li>
+        </ul>
+        <h3>Steps</h3>
+        <ol>
+          <li>Connect your phone to the <b>same Wi-Fi</b> as your console. Not a guest network, and turn off mobile data.</li>
+          <li>Open <b>BedrockTogether</b> on your phone and stay on the <b>LAN</b> tab.</li>
+          <li>In <b>IP</b>, type <code>jes.earth</code>. In <b>Port</b>, type <code>19132</code>.</li>
+          <li>Tap <b>Watch Ad and Run</b> (or <b>Run</b> if you have Pro). The app says <i>"Server is running and will transfer to jes.earth:19132"</i>. Keep the app open and the phone screen on.</li>
+          <li>On your console, open Minecraft and go to <b>Play</b>, then the <b>Worlds</b> tab.</li>
+          <li>JES shows up there as a local (LAN) game. Select it and you will be moved to JES.</li>
+          <li>Once you are playing on JES, you can close the app.</li>
+        </ol>
+        <p class="note"><b>JES doesn't show up?</b> Check that both devices are on the exact same Wi-Fi, and that the app is still open on your phone. Some routers block devices from seeing each other; if so, try another Wi-Fi.</p>
+        <p class="note"><b>"Unable to connect to world" on PlayStation?</b> Go to your console <b>Settings &rarr; Account management &rarr; Restore Licenses</b>, and set your Minecraft skin to Steve or Alex, then try again.</p>
+      </div>
+      <div class="panel">
+        <h2>The app, ready to go</h2>
+        <img class="app" src="../img/bedrocktogether.jpg" alt="BedrockTogether showing jes.earth, port 19132, and Server is running" width="760" height="604" loading="lazy">
+        <p class="note">This is what you should see on your phone before you switch to the console.</p>
+        <a class="btn ghost" href="https://bedrocktogether.net/" target="_blank" rel="noopener">Get BedrockTogether</a>
+      </div>
+    </div>
+
+    <div class="grid" id="dev-switch" hidden>
+      <div class="panel">
+        <h2>Nintendo Switch</h2>
+        <p class="lead">Minecraft on Switch doesn't show local worlds, so it works differently: BedrockTogether shares JES with you through your <b>Friends</b> list, using a second Microsoft account.</p>
+        <div class="warn"><b>Read this first.</b> This only works with the <b>Android</b> app, not iPhone or iPad. It is still in beta, and the app warns that the account you sign in with could get banned. <b>Never use your main Microsoft account</b>: make a separate, free one just for this.</div>
+        <h3>You need</h3>
+        <ul class="need">
+          <li>Your Switch with Minecraft, fully updated</li>
+          <li>An <b>Android</b> phone with the free <b>BedrockTogether</b> app</li>
+          <li>A spare Microsoft account with a gamertag (make a free one, and pick a gamertag on xbox.com)</li>
+        </ul>
+        <h3>Steps</h3>
+        <ol>
+          <li>Open <b>BedrockTogether</b> and switch to the <b>Friends</b> tab.</li>
+          <li>In <b>IP</b>, type <code>jes.earth</code>. In <b>Port</b>, type <code>19132</code>.</li>
+          <li>Tap <b>Sign in and Broadcast</b>, read the warning, and sign in with your <b>spare</b> account.</li>
+          <li>Tap <b>Broadcast to Friends</b>.</li>
+          <li>On your Switch, add the spare account's gamertag as a <b>friend</b>. The app accepts it by itself within about 20 seconds.</li>
+          <li>In Minecraft, go to <b>Play</b>, then the <b>Friends</b> tab. Join the spare account's game and you will be moved to JES.</li>
+          <li>When you are done playing, tap <b>Stop Broadcast</b> in the app.</li>
+        </ol>
+        <p class="note"><b>Tip:</b> allow notifications for BedrockTogether in your Android settings, so it keeps running while you use the Switch.</p>
+      </div>
+      <div class="panel">
+        <h2>Only have an iPhone?</h2>
+        <p>The Switch method needs an Android phone. If you don't have one, ask in our Discord and we'll help you find a way in.</p>
+        <a class="btn ghost" href="https://discord.gg/8ngbqfhkWt" target="_blank" rel="noopener">Ask in Discord</a>
+        <p class="note">On Xbox or PlayStation? Use the <b>Xbox or PlayStation</b> option above instead: it's simpler and needs no extra account.</p>
+      </div>
     </div>
   </section>
 
@@ -150,7 +235,7 @@ dd{margin:0;text-align:right;font-weight:600}
     <div>
       <h2>Play on the go</h2>
       <p>JES runs on Bedrock too, so you can play on phones, tablets and consoles like the Nintendo Switch. Same world, same towns, same friends.</p>
-      <p class="note">Consoles need a small extra step to add servers. Ask in our Discord and we'll help you get in.</p>
+      <p class="note">On Xbox, PlayStation or Switch? Open the <b>Bedrock Edition</b> tab above and pick your console for the steps.</p>
     </div>
   </section>
 
@@ -186,6 +271,16 @@ dd{margin:0;text-align:right;font-weight:600}
       all.forEach(function(x){
         x.classList.toggle("on",x===b);
         document.getElementById(x.dataset.tab).hidden=x!==b;
+      });
+    });
+  });
+</script>
+<script>
+  document.querySelectorAll("[data-dev]").forEach(function(b,i,all){
+    b.addEventListener("click",function(){
+      all.forEach(function(x){
+        x.classList.toggle("on",x===b);
+        document.getElementById(x.dataset.dev).hidden=x!==b;
       });
     });
   });
