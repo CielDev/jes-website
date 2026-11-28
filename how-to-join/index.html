@@ -45,6 +45,7 @@ dd{margin:0;text-align:right;font-weight:600}
 .devs button.on{border-color:var(--pink);color:var(--text);box-shadow:inset 0 0 0 1px var(--pink)}
 h3{font-size:16px;margin:18px 0 8px}
 .lead{color:#d9d3e6;margin-bottom:6px}
+h2.sp{margin-top:22px}
 .need{padding-left:22px;color:#d9d3e6}
 .need li{margin-bottom:6px}
 .warn{margin:14px 0 4px;padding:12px 16px;border:1px solid rgba(252,208,92,.45);border-radius:12px;background:rgba(252,208,92,.07);color:#f3e6c4;font-size:15px}
@@ -228,30 +229,35 @@ code.cp.ok{background:#1f5b33;color:#d6ffe2}
     <div class="grid" id="dev-switch" hidden>
       <div class="panel">
         <h2>Nintendo Switch</h2>
-        <p class="lead">Minecraft on Switch doesn't show local worlds, so it works differently: BedrockTogether shares JES with you through your <b>Friends</b> list, using a second Microsoft account.</p>
+        <p class="lead">The Switch has no <b>Add Server</b> button either, so you use the free phone app <b>BedrockTogether</b>. It makes JES show up in your <b>Worlds</b> list, sends you to a quick in-between server, and from there straight to JES.</p>
         <h3>You need</h3>
         <ul class="need">
           <li>Your Switch with Minecraft, fully updated</li>
-          <li>A phone (iPhone or Android) with the free <b>BedrockTogether</b> app</li>
-          <li>A second Microsoft account with a gamertag (make a free one, and pick a gamertag on xbox.com)</li>
+          <li>A phone or tablet (iPhone, iPad or Android) with the free <b>BedrockTogether</b> app</li>
+          <li>Minecraft on your Switch <b>online</b> and signed in to your <b>Microsoft account</b> and your <b>Nintendo account</b></li>
+          <li>Your Switch and your phone on the <b>same Wi-Fi</b></li>
         </ul>
         <a class="btn ghost getm" href="https://bedrocktogether.net/" target="_blank" rel="noopener">Get BedrockTogether</a>
         <h3>Steps</h3>
         <ol>
-          <li>Open <b>BedrockTogether</b> and switch to the <b>Friends</b> tab.</li>
-          <li>In <b>IP</b>, type <code class="cp" data-c="jes.earth" title="Tap to copy">jes.earth</code>. In <b>Port</b>, type <code class="cp" data-c="19132" title="Tap to copy">19132</code>.<figure class="inl"><img src="../img/bedrocktogether.jpg" alt="BedrockTogether with jes.earth and port 19132 filled in" width="760" height="604" loading="lazy"><figcaption>Same IP and port, on the Friends tab.</figcaption></figure></li>
-          <li>Tap <b>Sign in and Broadcast</b> and sign in with your <b>second</b> account.</li>
-          <li>Tap <b>Broadcast to Friends</b>.</li>
-          <li>On your Switch, add the second account's gamertag as a <b>friend</b>. The app accepts it by itself within about 20 seconds.</li>
-          <li>In Minecraft, go to <b>Play</b>, then the <b>Friends</b> tab. Join the second account's game and you will be moved to JES.</li>
-          <li>When you are done playing, tap <b>Stop Broadcast</b> in the app.</li>
+          <li>Connect your phone to the <b>same Wi-Fi</b> as your Switch. Not a guest network, and turn off mobile data.</li>
+          <li>Open <b>BedrockTogether</b> on your phone and stay on the <b>LAN</b> tab.</li>
+          <li>In <b>IP</b>, type <code class="cp" data-c="jes.earth" title="Tap to copy">jes.earth</code>. In <b>Port</b>, type <code class="cp" data-c="19132" title="Tap to copy">19132</code>.<figure class="inl"><img src="../img/bedrocktogether.jpg" alt="BedrockTogether with jes.earth and port 19132 filled in" width="760" height="604" loading="lazy"><figcaption>It should look like this.</figcaption></figure></li>
+          <li>Tap the green <b>Run</b> button (<b>Watch Ad and Run</b> in the free app). Keep the app open and the phone screen on.</li>
+          <li>On your Switch, open Minecraft and check you are <b>online</b> and signed in to your Microsoft and Nintendo accounts.</li>
+          <li>Go to <b>Play</b>, then the <b>Worlds</b> tab. JES shows up as the newest world at the top, called <b>Join me!</b> with a blue <b>LAN world</b> tag.<figure class="inl"><img src="../img/bt-worlds.jpg" alt="Minecraft Worlds tab with Join me! BedrockTogether's world, LAN world" width="1000" height="348" loading="lazy"><figcaption>Pick this one.</figcaption></figure></li>
+          <li>Select it. You land on a quick in-between server for a moment, then you are moved to JES.</li>
+          <li>Once you are playing on JES, you can close the app.</li>
         </ol>
-        <p class="note"><b>Tip:</b> allow notifications for BedrockTogether in your phone settings, so it keeps running while you use the Switch.</p>
+        <p class="note"><b>Not in your Worlds list?</b> Check that the Switch and phone are on the same Wi-Fi, that the app is still open, and that Minecraft is online and signed in to both accounts.</p>
       </div>
       <div class="panel">
         <h2>The app, ready to go</h2>
         <img class="app" src="../img/bedrocktogether.jpg" alt="BedrockTogether with jes.earth and port 19132 filled in" width="760" height="604" loading="lazy">
-        <p class="note">Fill in the IP and port like this, then follow the steps on the left.</p>
+        <p class="note">Fill in the IP and port like this and tap Run.</p>
+        <h2 class="sp">Then on your Switch</h2>
+        <img class="app" src="../img/bt-worlds.jpg" alt="Minecraft Worlds tab with Join me! BedrockTogether's world, LAN world" width="1000" height="348" loading="lazy">
+        <p class="note">Open <b>Play &rarr; Worlds</b> and pick <b>Join me!</b></p>
         <a class="btn ghost" href="https://bedrocktogether.net/" target="_blank" rel="noopener">Get BedrockTogether</a>
       </div>
     </div>
