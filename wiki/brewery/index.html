@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../site.css?v=9">
+<link rel="stylesheet" href="../../site.css?v=10">
 <style>
 @font-face{font-family:"Minecraft";src:url("../../fonts/MinecraftClassic-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
 .doc{display:grid;grid-template-columns:220px 1fr;gap:40px;padding-top:40px;padding-bottom:56px;max-width:1100px}
@@ -62,6 +62,7 @@ img.mc{image-rendering:pixelated;vertical-align:middle}
 .ing{position:relative;display:grid;place-items:center;width:52px;height:52px;background:#8b8b8b;border:2px solid;border-color:#373737 #fff #fff #373737}
 .ing b{position:absolute;right:2px;bottom:-2px;color:#fff;font-size:15px;text-shadow:2px 2px 0 #3f3f3f}
 .ing small{display:none}
+.ingtxt{margin:-4px 0 12px;color:var(--muted);font-size:13.5px}
 .steps{list-style:none;padding:0!important;margin:0 0 8px}
 .steps li{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:14.5px;color:#d9d3e6}
 .steps i{color:var(--muted);font-style:normal}
@@ -75,7 +76,7 @@ img.mc{image-rendering:pixelated;vertical-align:middle}
 .tip{padding:12px 16px;margin:10px 0 16px;background:var(--bg2);border-left:3px solid var(--pink);border-radius:0 10px 10px 0;color:#d9d3e6}
 @media(max-width:800px){.flow{grid-template-columns:1fr 1fr}.shots{grid-template-columns:1fr}.drinks{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="../../studio.css?v=2">
+<link rel="stylesheet" href="../../studio.css?v=3">
 <meta property="og:image" content="https://www.jes.earth/img/share.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -113,7 +114,7 @@ img.mc{image-rendering:pixelated;vertical-align:middle}
     <button class="dr-close" id="drClose" type="button" aria-label="Close menu">&times;</button>
   </div>
   <a href="../../store/">Store</a>
-  <a href="../../wiki/">Wiki</a>
+  <a class="on" href="../../wiki/">Wiki</a>
   <a href="../../map/">Map</a>
   <a class="nav-prem" href="../../premium/">Premium</a>
   <a href="../../how-to-join/">How to Join</a>
@@ -213,55 +214,55 @@ img.mc{image-rendering:pixelated;vertical-align:middle}
 <div class="craft"><div class="grid3"><span><img class="mc" src="../../img/brewery/icons/glass_bottle.png" alt="Glass Bottle" title="Glass Bottle" width="30" height="30"></span><span><img class="mc" src="../../img/brewery/icons/glass_bottle.png" alt="Glass Bottle" title="Glass Bottle" width="30" height="30"></span><span></span><span><img class="mc" src="../../img/brewery/icons/oak_planks.png" alt="Any Wood Planks" title="Any Wood Planks" width="30" height="30"></span><span><img class="mc" src="../../img/brewery/icons/oak_planks.png" alt="Any Wood Planks" title="Any Wood Planks" width="30" height="30"></span><span></span><span><img class="mc" src="../../img/brewery/icons/oak_planks.png" alt="Any Wood Planks" title="Any Wood Planks" width="30" height="30"></span><span><img class="mc" src="../../img/brewery/icons/oak_planks.png" alt="Any Wood Planks" title="Any Wood Planks" width="30" height="30"></span><span></span></div><b>&rarr;</b><div class="out"><img class="mc" src="../../img/brewery/icons/smoker_front.png" alt="Brew Sealing Table" title="Brew Sealing Table" width="36" height="36"></div></div>
 
 <h2>Recipes</h2>
-<p>All drinks on JES. The number on each ingredient is how many to put in the cauldron. Hover an ingredient to see its name.</p>
+<p>All drinks on JES. The number on each ingredient is how many to put in the cauldron.</p>
 <h3>Beer, wine and mead</h3>
 <div class="drinks">
 <article class="drink" id="wheatbeer">
   <header><img class="mc" src="../../img/brewery/drink-wheatbeer.png" alt="" width="40" height="40"><div><h3>Wheatbeer</h3><p class="meta"><span>5% alcohol</span><span>Difficulty 1/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/wheat.png" alt="Wheat" title="Wheat" width="32" height="32"><b>3</b><small>Wheat</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/wheat.png" alt="Wheat" title="Wheat" width="32" height="32"><b>3</b><small>Wheat</small></span></div><p class="ingtxt">3 Wheat</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>8 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/birch_planks.png" alt="Birch" title="Birch" width="20" height="20"><span>Age <b>2 years</b> in a <b>Birch</b> barrel <i>(about 40 min)</i></span></li></ol>
   <p class="q"><span>Bad: Skunky Wheatbeer</span><span>Best: Fine Wheatbeer</span></p>
 </article>
 <article class="drink" id="beer">
   <header><img class="mc" src="../../img/brewery/drink-beer.png" alt="" width="40" height="40"><div><h3>Beer</h3><p class="meta"><span>6% alcohol</span><span>Difficulty 1/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/wheat.png" alt="Wheat" title="Wheat" width="32" height="32"><b>6</b><small>Wheat</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/wheat.png" alt="Wheat" title="Wheat" width="32" height="32"><b>6</b><small>Wheat</small></span></div><p class="ingtxt">6 Wheat</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>8 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/barrel_side.png" alt="Any wood" title="Any wood" width="20" height="20"><span>Age <b>3 years</b> in <b>any</b> barrel <i>(about 1 h)</i></span></li></ol>
   <p class="q"><span>Bad: Skunky Beer</span><span>Best: Fine Beer</span></p>
 </article>
 <article class="drink" id="darkbeer">
   <header><img class="mc" src="../../img/brewery/drink-darkbeer.png" alt="" width="40" height="40"><div><h3>Darkbeer</h3><p class="meta"><span>7% alcohol</span><span>Difficulty 2/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/wheat.png" alt="Wheat" title="Wheat" width="32" height="32"><b>6</b><small>Wheat</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/wheat.png" alt="Wheat" title="Wheat" width="32" height="32"><b>6</b><small>Wheat</small></span></div><p class="ingtxt">6 Wheat</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>8 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/dark_oak_planks.png" alt="Dark Oak" title="Dark Oak" width="20" height="20"><span>Age <b>8 years</b> in a <b>Dark Oak</b> barrel <i>(about 2 h 40 min)</i></span></li></ol>
   <p class="q"><span>Bad: Skunky Darkbeer</span><span>Best: Fine Darkbeer</span></p>
 </article>
 <article class="drink" id="wine">
   <header><img class="mc" src="../../img/brewery/drink-wine.png" alt="" width="40" height="40"><div><h3>Red Wine</h3><p class="meta"><span>8% alcohol</span><span>Difficulty 4/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/sweet_berries.png" alt="Sweet Berries" title="Sweet Berries" width="32" height="32"><b>5</b><small>Sweet Berries</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/sweet_berries.png" alt="Sweet Berries" title="Sweet Berries" width="32" height="32"><b>5</b><small>Sweet Berries</small></span></div><p class="ingtxt">5 Sweet Berries</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>5 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/barrel_side.png" alt="Any wood" title="Any wood" width="20" height="20"><span>Age <b>20 years</b> in <b>any</b> barrel <i>(about 6 h 40 min)</i></span></li></ol>
   
 </article>
 <article class="drink" id="mead">
   <header><img class="mc" src="../../img/brewery/drink-mead.png" alt="" width="40" height="40"><div><h3>Mead</h3><p class="meta"><span>9% alcohol</span><span>Difficulty 2/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/sugar_cane.png" alt="Sugar Cane" title="Sugar Cane" width="32" height="32"><b>6</b><small>Sugar Cane</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/sugar_cane.png" alt="Sugar Cane" title="Sugar Cane" width="32" height="32"><b>6</b><small>Sugar Cane</small></span></div><p class="ingtxt">6 Sugar Cane</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>3 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/oak_planks.png" alt="Oak" title="Oak" width="20" height="20"><span>Age <b>4 years</b> in a <b>Oak</b> barrel <i>(about 1 h 20 min)</i></span></li></ol>
   <p class="q"><span>Bad: Awkward Mead</span><span>Best: Golden Mead</span></p>
 </article>
 <article class="drink" id="ap_mead">
   <header><img class="mc" src="../../img/brewery/drink-ap_mead.png" alt="" width="40" height="40"><div><h3>Sweet Apple Mead</h3><p class="meta"><span>11% alcohol</span><span>Difficulty 4/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/sugar_cane.png" alt="Sugar Cane" title="Sugar Cane" width="32" height="32"><b>6</b><small>Sugar Cane</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/apple.png" alt="Apple" title="Apple" width="32" height="32"><b>2</b><small>Apple</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/sugar_cane.png" alt="Sugar Cane" title="Sugar Cane" width="32" height="32"><b>6</b><small>Sugar Cane</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/apple.png" alt="Apple" title="Apple" width="32" height="32"><b>2</b><small>Apple</small></span></div><p class="ingtxt">6 Sugar Cane &middot; 2 Apple</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>4 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/oak_planks.png" alt="Oak" title="Oak" width="20" height="20"><span>Age <b>4 years</b> in a <b>Oak</b> barrel <i>(about 1 h 20 min)</i></span></li></ol>
   <p class="fx">Effects: Water Breathing</p>
   <p class="q"><span>Bad: Apple Mead</span><span>Best: Sweet Golden Apple Mead</span></p>
 </article>
 <article class="drink" id="cidre">
   <header><img class="mc" src="../../img/brewery/drink-cidre.png" alt="" width="40" height="40"><div><h3>Apple Cider</h3><p class="meta"><span>7% alcohol</span><span>Difficulty 4/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/apple.png" alt="Apple" title="Apple" width="32" height="32"><b>14</b><small>Apple</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/apple.png" alt="Apple" title="Apple" width="32" height="32"><b>14</b><small>Apple</small></span></div><p class="ingtxt">14 Apple</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>7 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/barrel_side.png" alt="Any wood" title="Any wood" width="20" height="20"><span>Age <b>3 years</b> in <b>any</b> barrel <i>(about 1 h)</i></span></li></ol>
   <p class="q"><span>Bad: Poor Cidre</span><span>Best: Great Apple Cider</span></p>
 </article>
 <article class="drink" id="eggnog">
   <header><img class="mc" src="../../img/brewery/drink-eggnog.png" alt="" width="40" height="40"><div><h3>Eggnog</h3><p class="meta"><span>10% alcohol</span><span>Difficulty 4/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/egg.png" alt="Egg" title="Egg" width="32" height="32"><b>5</b><small>Egg</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/sugar.png" alt="Sugar" title="Sugar" width="32" height="32"><b>2</b><small>Sugar</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/milk_bucket.png" alt="Milk Bucket" title="Milk Bucket" width="32" height="32"><b>1</b><small>Milk Bucket</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/egg.png" alt="Egg" title="Egg" width="32" height="32"><b>5</b><small>Egg</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/sugar.png" alt="Sugar" title="Sugar" width="32" height="32"><b>2</b><small>Sugar</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/milk_bucket.png" alt="Milk Bucket" title="Milk Bucket" width="32" height="32"><b>1</b><small>Milk Bucket</small></span></div><p class="ingtxt">5 Egg &middot; 2 Sugar &middot; 1 Milk Bucket</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>2 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/barrel_side.png" alt="Any wood" title="Any wood" width="20" height="20"><span>Age <b>3 years</b> in <b>any</b> barrel <i>(about 1 h)</i></span></li></ol>
   <p class="q"><span>Bad: Egg Liquor</span><span>Best: Advocaat</span></p>
 </article>
@@ -270,73 +271,73 @@ img.mc{image-rendering:pixelated;vertical-align:middle}
 <div class="drinks">
 <article class="drink" id="apple_liquor">
   <header><img class="mc" src="../../img/brewery/drink-apple_liquor.png" alt="" width="40" height="40"><div><h3>Apple Liquor</h3><p class="meta"><span>14% alcohol</span><span>Difficulty 5/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/apple.png" alt="Apple" title="Apple" width="32" height="32"><b>12</b><small>Apple</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/apple.png" alt="Apple" title="Apple" width="32" height="32"><b>12</b><small>Apple</small></span></div><p class="ingtxt">12 Apple</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>16 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/brewing_stand.png" alt="Brewing Stand" title="Brewing Stand" width="20" height="20"><span>Distill <b>3×</b></span></li><li><img class="mc" src="../../img/brewery/icons/acacia_planks.png" alt="Acacia" title="Acacia" width="20" height="20"><span>Age <b>6 years</b> in a <b>Acacia</b> barrel <i>(about 2 h)</i></span></li></ol>
   <p class="q"><span>Bad: Sour Apple Liquor</span><span>Best: Calvados</span></p>
 </article>
 <article class="drink" id="whiskey">
   <header><img class="mc" src="../../img/brewery/drink-whiskey.png" alt="" width="40" height="40"><div><h3>Whiskey</h3><p class="meta"><span>26% alcohol</span><span>Difficulty 7/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/wheat.png" alt="Wheat" title="Wheat" width="32" height="32"><b>10</b><small>Wheat</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/wheat.png" alt="Wheat" title="Wheat" width="32" height="32"><b>10</b><small>Wheat</small></span></div><p class="ingtxt">10 Wheat</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>10 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/brewing_stand.png" alt="Brewing Stand" title="Brewing Stand" width="20" height="20"><span>Distill <b>2×</b> <i>(50s each)</i></span></li><li><img class="mc" src="../../img/brewery/icons/spruce_planks.png" alt="Spruce" title="Spruce" width="20" height="20"><span>Age <b>18 years</b> in a <b>Spruce</b> barrel <i>(about 6 h)</i></span></li></ol>
   <p class="q"><span>Bad: Unsightly Whiskey</span><span>Best: Scotch Whiskey</span></p>
 </article>
 <article class="drink" id="rum">
   <header><img class="mc" src="../../img/brewery/drink-rum.png" alt="" width="40" height="40"><div><h3>Spicy Rum</h3><p class="meta"><span>30% alcohol</span><span>Difficulty 6/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/sugar_cane.png" alt="Sugar Cane" title="Sugar Cane" width="32" height="32"><b>18</b><small>Sugar Cane</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/sugar_cane.png" alt="Sugar Cane" title="Sugar Cane" width="32" height="32"><b>18</b><small>Sugar Cane</small></span></div><p class="ingtxt">18 Sugar Cane</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>6 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/brewing_stand.png" alt="Brewing Stand" title="Brewing Stand" width="20" height="20"><span>Distill <b>2×</b> <i>(30s each)</i></span></li><li><img class="mc" src="../../img/brewery/icons/oak_planks.png" alt="Oak" title="Oak" width="20" height="20"><span>Age <b>14 years</b> in a <b>Oak</b> barrel <i>(about 4 h 40 min)</i></span></li></ol>
   <p class="fx">Effects: Fire Resistance, Poison</p>
   <p class="q"><span>Bad: Bitter Rum</span><span>Best: Golden Rum</span></p>
 </article>
 <article class="drink" id="vodka">
   <header><img class="mc" src="../../img/brewery/drink-vodka.png" alt="" width="40" height="40"><div><h3>Vodka</h3><p class="meta"><span>20% alcohol</span><span>Difficulty 4/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/potato.png" alt="Potato" title="Potato" width="32" height="32"><b>10</b><small>Potato</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/potato.png" alt="Potato" title="Potato" width="32" height="32"><b>10</b><small>Potato</small></span></div><p class="ingtxt">10 Potato</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>15 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/brewing_stand.png" alt="Brewing Stand" title="Brewing Stand" width="20" height="20"><span>Distill <b>3×</b></span></li><li><img class="mc" src="../../img/brewery/icons/glass_bottle.png" alt="No aging" title="No aging" width="20" height="20"><span>No aging needed</span></li></ol>
   <p class="fx">Effects: Weakness, Poison</p>
   <p class="q"><span>Bad: Lousy Vodka</span><span>Best: Russian Vodka</span></p>
 </article>
 <article class="drink" id="shroom_vodka">
   <header><img class="mc" src="../../img/brewery/drink-shroom_vodka.png" alt="" width="40" height="40"><div><h3>Mushroom Vodka</h3><p class="meta"><span>18% alcohol</span><span>Difficulty 7/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/potato.png" alt="Potato" title="Potato" width="32" height="32"><b>10</b><small>Potato</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/red_mushroom.png" alt="Red Mushroom" title="Red Mushroom" width="32" height="32"><b>3</b><small>Red Mushroom</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/brown_mushroom.png" alt="Brown Mushroom" title="Brown Mushroom" width="32" height="32"><b>3</b><small>Brown Mushroom</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/potato.png" alt="Potato" title="Potato" width="32" height="32"><b>10</b><small>Potato</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/red_mushroom.png" alt="Red Mushroom" title="Red Mushroom" width="32" height="32"><b>3</b><small>Red Mushroom</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/brown_mushroom.png" alt="Brown Mushroom" title="Brown Mushroom" width="32" height="32"><b>3</b><small>Brown Mushroom</small></span></div><p class="ingtxt">10 Potato &middot; 3 Red Mushroom &middot; 3 Brown Mushroom</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>18 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/brewing_stand.png" alt="Brewing Stand" title="Brewing Stand" width="20" height="20"><span>Distill <b>5×</b></span></li><li><img class="mc" src="../../img/brewery/icons/glass_bottle.png" alt="No aging" title="No aging" width="20" height="20"><span>No aging needed</span></li></ol>
   <p class="fx">Effects: Weakness, Nausea, Night Vision, Blindness, Slowness</p>
   <p class="q"><span>Bad: Mushroom Vodka</span><span>Best: Glowing Mushroom Vodka</span></p>
 </article>
 <article class="drink" id="gin">
   <header><img class="mc" src="../../img/brewery/drink-gin.png" alt="" width="40" height="40"><div><h3>Gin</h3><p class="meta"><span>20% alcohol</span><span>Difficulty 6/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/wheat.png" alt="Wheat" title="Wheat" width="32" height="32"><b>9</b><small>Wheat</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/cornflower.png" alt="Cornflower or Blue Orchid" title="Cornflower or Blue Orchid" width="32" height="32"><b>6</b><small>Cornflower or Blue Orchid</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/apple.png" alt="Apple" title="Apple" width="32" height="32"><b>1</b><small>Apple</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/wheat.png" alt="Wheat" title="Wheat" width="32" height="32"><b>9</b><small>Wheat</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/cornflower.png" alt="Cornflower or Blue Orchid" title="Cornflower or Blue Orchid" width="32" height="32"><b>6</b><small>Cornflower or Blue Orchid</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/apple.png" alt="Apple" title="Apple" width="32" height="32"><b>1</b><small>Apple</small></span></div><p class="ingtxt">9 Wheat &middot; 6 Cornflower or Blue Orchid &middot; 1 Apple</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>6 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/brewing_stand.png" alt="Brewing Stand" title="Brewing Stand" width="20" height="20"><span>Distill <b>2×</b></span></li><li><img class="mc" src="../../img/brewery/icons/glass_bottle.png" alt="No aging" title="No aging" width="20" height="20"><span>No aging needed</span></li></ol>
   <p class="q"><span>Bad: Pale Gin</span><span>Best: Old Tom Gin</span></p>
 </article>
 <article class="drink" id="tequila">
   <header><img class="mc" src="../../img/brewery/drink-tequila.png" alt="" width="40" height="40"><div><h3>Tequila</h3><p class="meta"><span>20% alcohol</span><span>Difficulty 5/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/cactus_side.png" alt="Cactus" title="Cactus" width="32" height="32"><b>8</b><small>Cactus</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/cactus_side.png" alt="Cactus" title="Cactus" width="32" height="32"><b>8</b><small>Cactus</small></span></div><p class="ingtxt">8 Cactus</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>15 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/brewing_stand.png" alt="Brewing Stand" title="Brewing Stand" width="20" height="20"><span>Distill <b>2×</b></span></li><li><img class="mc" src="../../img/brewery/icons/birch_planks.png" alt="Birch" title="Birch" width="20" height="20"><span>Age <b>12 years</b> in a <b>Birch</b> barrel <i>(about 4 h)</i></span></li></ol>
   <p class="q"><span>Bad: Mezcal</span><span>Best: Tequila anejo</span></p>
 </article>
 <article class="drink" id="absinthe">
   <header><img class="mc" src="../../img/brewery/drink-absinthe.png" alt="" width="40" height="40"><div><h3>Absinthe</h3><p class="meta"><span>42% alcohol</span><span>Difficulty 8/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/short_grass.png" alt="Grass" title="Grass" width="32" height="32"><b>15</b><small>Grass</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/short_grass.png" alt="Grass" title="Grass" width="32" height="32"><b>15</b><small>Grass</small></span></div><p class="ingtxt">15 Grass</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>3 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/brewing_stand.png" alt="Brewing Stand" title="Brewing Stand" width="20" height="20"><span>Distill <b>6×</b> <i>(80s each)</i></span></li><li><img class="mc" src="../../img/brewery/icons/glass_bottle.png" alt="No aging" title="No aging" width="20" height="20"><span>No aging needed</span></li></ol>
   <p class="fx">Effects: Poison</p>
   <p class="q"><span>Bad: Poor Absinthe</span><span>Best: Strong Absinthe</span></p>
 </article>
 <article class="drink" id="gr_absinthe">
   <header><img class="mc" src="../../img/brewery/drink-gr_absinthe.png" alt="" width="40" height="40"><div><h3>Green Absinthe</h3><p class="meta"><span>46% alcohol</span><span>Difficulty 9/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/short_grass.png" alt="Grass" title="Grass" width="32" height="32"><b>17</b><small>Grass</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/poisonous_potato.png" alt="Poisonous Potato" title="Poisonous Potato" width="32" height="32"><b>2</b><small>Poisonous Potato</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/short_grass.png" alt="Grass" title="Grass" width="32" height="32"><b>17</b><small>Grass</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/poisonous_potato.png" alt="Poisonous Potato" title="Poisonous Potato" width="32" height="32"><b>2</b><small>Poisonous Potato</small></span></div><p class="ingtxt">17 Grass &middot; 2 Poisonous Potato</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>5 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/brewing_stand.png" alt="Brewing Stand" title="Brewing Stand" width="20" height="20"><span>Distill <b>6×</b> <i>(85s each)</i></span></li><li><img class="mc" src="../../img/brewery/icons/glass_bottle.png" alt="No aging" title="No aging" width="20" height="20"><span>No aging needed</span></li></ol>
   <p class="fx">Effects: Poison, Instant Damage, Night Vision</p>
   <p class="q"><span>Bad: Poor Absinthe</span><span>Best: Bright Green Absinthe</span></p>
 </article>
 <article class="drink" id="g_vodka">
   <header><img class="mc" src="../../img/brewery/drink-g_vodka.png" alt="" width="40" height="40"><div><h3>Golden Vodka</h3><p class="meta"><span>20% alcohol</span><span>Difficulty 6/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/potato.png" alt="Potato" title="Potato" width="32" height="32"><b>10</b><small>Potato</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/gold_nugget.png" alt="Gold Nugget" title="Gold Nugget" width="32" height="32"><b>2</b><small>Gold Nugget</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/potato.png" alt="Potato" title="Potato" width="32" height="32"><b>10</b><small>Potato</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/gold_nugget.png" alt="Gold Nugget" title="Gold Nugget" width="32" height="32"><b>2</b><small>Gold Nugget</small></span></div><p class="ingtxt">10 Potato &middot; 2 Gold Nugget</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>18 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/brewing_stand.png" alt="Brewing Stand" title="Brewing Stand" width="20" height="20"><span>Distill <b>3×</b></span></li><li><img class="mc" src="../../img/brewery/icons/glass_bottle.png" alt="No aging" title="No aging" width="20" height="20"><span>No aging needed</span></li></ol>
   <p class="fx">Effects: Weakness, Poison</p>
   <p class="q"><span>Bad: Rancid Vodka</span><span>Best: Shimmering Golden Vodka</span></p>
 </article>
 <article class="drink" id="fire_whiskey">
   <header><img class="mc" src="../../img/brewery/drink-fire_whiskey.png" alt="" width="40" height="40"><div><h3>Burning Whiskey</h3><p class="meta"><span>28% alcohol</span><span>Difficulty 7/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/wheat.png" alt="Wheat" title="Wheat" width="32" height="32"><b>10</b><small>Wheat</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/blaze_powder.png" alt="Blaze Powder" title="Blaze Powder" width="32" height="32"><b>2</b><small>Blaze Powder</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/wheat.png" alt="Wheat" title="Wheat" width="32" height="32"><b>10</b><small>Wheat</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/blaze_powder.png" alt="Blaze Powder" title="Blaze Powder" width="32" height="32"><b>2</b><small>Blaze Powder</small></span></div><p class="ingtxt">10 Wheat &middot; 2 Blaze Powder</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>12 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/brewing_stand.png" alt="Brewing Stand" title="Brewing Stand" width="20" height="20"><span>Distill <b>3×</b> <i>(55s each)</i></span></li><li><img class="mc" src="../../img/brewery/icons/spruce_planks.png" alt="Spruce" title="Spruce" width="20" height="20"><span>Age <b>18 years</b> in a <b>Spruce</b> barrel <i>(about 6 h)</i></span></li></ol>
   <p class="fx">&ldquo;You get a burning feeling in your mouth&rdquo;</p>
   <p class="q"><span>Bad: Powdery Whiskey</span><span>Best: Blazing Whiskey</span></p>
@@ -346,28 +347,28 @@ img.mc{image-rendering:pixelated;vertical-align:middle}
 <div class="drinks">
 <article class="drink" id="potato_soup">
   <header><img class="mc" src="../../img/brewery/drink-potato_soup.png" alt="" width="40" height="40"><div><h3>Potato soup</h3><p class="meta"><span>No alcohol</span><span>Difficulty 1/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/potato.png" alt="Potato" title="Potato" width="32" height="32"><b>5</b><small>Potato</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/short_grass.png" alt="Grass" title="Grass" width="32" height="32"><b>3</b><small>Grass</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/potato.png" alt="Potato" title="Potato" width="32" height="32"><b>5</b><small>Potato</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/short_grass.png" alt="Grass" title="Grass" width="32" height="32"><b>3</b><small>Grass</small></span></div><p class="ingtxt">5 Potato &middot; 3 Grass</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>3 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/glass_bottle.png" alt="No aging" title="No aging" width="20" height="20"><span>No aging needed</span></li></ol>
   <p class="fx">Effects: Instant Health</p>
   
 </article>
 <article class="drink" id="coffee">
   <header><img class="mc" src="../../img/brewery/drink-coffee.png" alt="" width="40" height="40"><div><h3>Coffee</h3><p class="meta"><span>Sobers you up</span><span>Difficulty 3/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/cocoa_beans.png" alt="Cocoa Beans" title="Cocoa Beans" width="32" height="32"><b>12</b><small>Cocoa Beans</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/milk_bucket.png" alt="Milk Bucket" title="Milk Bucket" width="32" height="32"><b>2</b><small>Milk Bucket</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/cocoa_beans.png" alt="Cocoa Beans" title="Cocoa Beans" width="32" height="32"><b>12</b><small>Cocoa Beans</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/milk_bucket.png" alt="Milk Bucket" title="Milk Bucket" width="32" height="32"><b>2</b><small>Milk Bucket</small></span></div><p class="ingtxt">12 Cocoa Beans &middot; 2 Milk Bucket</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>2 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/glass_bottle.png" alt="No aging" title="No aging" width="20" height="20"><span>No aging needed</span></li></ol>
   <p class="fx">Effects: Regeneration, Speed</p>
   <p class="q"><span>Bad: Stale Coffee</span><span>Best: Strong Coffee</span></p>
 </article>
 <article class="drink" id="hot_choc">
   <header><img class="mc" src="../../img/brewery/drink-hot_choc.png" alt="" width="40" height="40"><div><h3>Hot Chocolate</h3><p class="meta"><span>No alcohol</span><span>Difficulty 2/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/cookie.png" alt="Cookie" title="Cookie" width="32" height="32"><b>3</b><small>Cookie</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/cookie.png" alt="Cookie" title="Cookie" width="32" height="32"><b>3</b><small>Cookie</small></span></div><p class="ingtxt">3 Cookie</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>2 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/glass_bottle.png" alt="No aging" title="No aging" width="20" height="20"><span>No aging needed</span></li></ol>
   <p class="fx">Effects: Haste</p>
   
 </article>
 <article class="drink" id="iced_coffee">
   <header><img class="mc" src="../../img/brewery/drink-iced_coffee.png" alt="" width="40" height="40"><div><h3>Iced Coffee</h3><p class="meta"><span>Sobers you up</span><span>Difficulty 4/10</span></p></div></header>
-  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/cookie.png" alt="Cookie" title="Cookie" width="32" height="32"><b>8</b><small>Cookie</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/snowball.png" alt="Snowball" title="Snowball" width="32" height="32"><b>4</b><small>Snowball</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/milk_bucket.png" alt="Milk Bucket" title="Milk Bucket" width="32" height="32"><b>1</b><small>Milk Bucket</small></span></div>
+  <div class="ings"><span class="ing"><img class="mc" src="../../img/brewery/icons/cookie.png" alt="Cookie" title="Cookie" width="32" height="32"><b>8</b><small>Cookie</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/snowball.png" alt="Snowball" title="Snowball" width="32" height="32"><b>4</b><small>Snowball</small></span><span class="ing"><img class="mc" src="../../img/brewery/icons/milk_bucket.png" alt="Milk Bucket" title="Milk Bucket" width="32" height="32"><b>1</b><small>Milk Bucket</small></span></div><p class="ingtxt">8 Cookie &middot; 4 Snowball &middot; 1 Milk Bucket</p>
   <ol class="steps"><li><img class="mc" src="../../img/brewery/icons/cauldron.png" alt="Cauldron" title="Cauldron" width="20" height="20"><span>Boil <b>1 min</b></span></li><li><img class="mc" src="../../img/brewery/icons/glass_bottle.png" alt="No aging" title="No aging" width="20" height="20"><span>No aging needed</span></li></ol>
   <p class="fx">Effects: Regeneration, Speed</p>
   <p class="q"><span>Bad: Watery Coffee</span><span>Best: Strong Iced Coffee</span></p>
@@ -395,7 +396,7 @@ img.mc{image-rendering:pixelated;vertical-align:middle}
   </footer>
 </div>
 
-<script src="../../site.js"></script>
+<script src="../../site.js?v=2"></script>
 <script src="../../studio.js"></script>
 <script src="../../cursor.js"></script>
 </body>

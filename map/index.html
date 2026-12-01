@@ -211,6 +211,13 @@ a,button,label,summary,[role=button],.btn{cursor:url("../img/spear.png") 1 1,poi
 .nav-prem{background:linear-gradient(90deg,#E43A96,#FCD05C,#E43A96);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;font-weight:600;animation:navPrem 3s linear infinite}
 @keyframes navPrem{to{background-position:200% center}}
 @media(prefers-reduced-motion:reduce){.nav-prem{animation:none}}
+/* phone menu */
+#drawer>a.nav-prem{width:fit-content;background:linear-gradient(90deg,#E43A96,#FCD05C,#E43A96);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:navPrem 3s linear infinite}
+#drawer>a.on{color:var(--pink)}
+#drawer>a.on::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink)}
+#drawer #drSub{margin-top:10px;padding-top:14px;border-top:1px solid var(--line);border-radius:0;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;min-height:40px}
+#drawer .dr-more a{padding-left:8px;color:var(--text)}
+@keyframes navPrem{to{background-position:200% center}}
 </style>
 <link rel="canonical" href="https://www.jes.earth/map/">
 <meta property="og:title" content="Live Map | Just an Earth Server">
@@ -255,19 +262,19 @@ a,button,label,summary,[role=button],.btn{cursor:url("../img/spear.png") 1 1,poi
     <a href="../"><img src="../img/logo.png" alt="Just an Earth Server"></a>
     <button class="dr-close" id="drClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
-  <button class="dr-sub" id="drSub" type="button" aria-expanded="false">Community<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <a href="../store/">Store</a>
+  <a href="../wiki/">Wiki</a>
+  <a class="on" href="./">Map</a>
+  <a class="nav-prem" href="../premium/">Premium</a>
+  <a href="../how-to-join/">How to Join</a>
+  <button class="dr-sub" id="drOnline" type="button">0 online</button>
+  <button class="dr-sub" id="drSub" type="button" aria-expanded="true">Community<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="dr-more"><ul>
     <li><a href="https://discord.gg/8ngbqfhkWt" target="_blank" rel="noopener">Discord<svg class="ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li>
     <li><a href="https://jes.fandom.com/" target="_blank" rel="noopener">History Wiki<svg class="ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li>
     <li><a href="https://www.youtube.com/@JustAnEarthServer" target="_blank" rel="noopener">YouTube<svg class="ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li>
     <li><a href="https://www.tiktok.com/@justanearthserver" target="_blank" rel="noopener">TikTok<svg class="ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li>
   </ul></div>
-  <a href="../store/">Store</a>
-  <a href="../wiki/">Wiki</a>
-  <a href="./">Map</a>
-  <a class="nav-prem" href="../premium/">Premium</a>
-  <a href="../how-to-join/">How to Join</a>
-  <button class="dr-sub" id="drOnline" type="button">0 online</button>
 </aside>
 
 <canvas id="c" aria-label="Map of the Just an Earth Server world"></canvas>
@@ -1201,7 +1208,7 @@ const panel = $("#panel"), layersBtn = $("#layersBtn");
 function setPanel(o) { panel.hidden = !o; layersBtn.hidden = o; layersBtn.setAttribute("aria-expanded", o); }
 layersBtn.addEventListener("click", () => { setPanel(true); closeList(); });
 $("#panelX").addEventListener("click", () => setPanel(false));
-setPanel(matchMedia("(max-width:800px)").matches);        // on phones the panel starts open
+setPanel(false);                                          // starts closed, opened with the layers button
 const toggles = { tPlayers: true, tClaims: true, tSights: true, tClouds: true, tChunks: false, tFlat: false, tNav: false };
 for (const id in toggles) {
   const el = $("#" + id);

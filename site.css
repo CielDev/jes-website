@@ -90,3 +90,30 @@ aside.side .side-misc[open] summary::after{transform:rotate(45deg)}
 aside.side .side-misc summary:hover{color:var(--text)}
 aside.side .side-misc a{padding-left:26px}
 @media(max-width:800px){aside.side .side-misc{flex-basis:100%;margin-top:4px}aside.side .side-misc summary{padding:4px 2px 6px;border:0;font-size:15px}aside.side .side-misc a{display:inline-block;margin:0 6px 6px 0;padding:4px 10px}}
+
+/* phone menu: current page */
+#drawer>a.on{justify-content:space-between;color:var(--pink)}
+#drawer>a.on::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink)}
+
+/* wiki on phones: "Wiki pages" button instead of a wall of links */
+.side-toggle{display:none}
+@media(max-width:800px){
+  .doc .side-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--text);text-align:left}
+  .side-toggle span{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .side-toggle b{flex:1;font-weight:600}
+  .side-toggle::after{content:"";width:8px;height:8px;margin-right:4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+  .side-toggle[aria-expanded="true"]::after{transform:rotate(-135deg)}
+  .doc aside.side.side-c{display:none}
+  .doc aside.side.side-c.open{display:flex;margin-top:-8px}
+}
+
+/* wiki tables on phones: each row becomes a small card, nothing sticks out */
+@media(max-width:600px){
+  article table.t,article table.t tbody{display:block;width:100%}
+  article table.t tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  article table.t tr:has(th){display:none}
+  article table.t td{display:block;padding:0;border:0}
+  article table.t td:first-child{margin-bottom:4px;font-weight:600}
+  article table.t td:last-child{color:#d9d3e6}
+  article table.t code{white-space:normal;word-break:break-word}
+}
