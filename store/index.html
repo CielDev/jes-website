@@ -56,12 +56,6 @@ html.menu #drawer{transform:none;visibility:visible}
 .btn:disabled{opacity:.5;cursor:default;transform:none}
 #cartBtn{margin-left:auto;height:44px;padding:.15em 18px 0}
 
-/* SALE: Black Friday 2026, hidden automatically when PayNow has no active sale */
-.sale{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;margin:20px 0 0;padding:12px 18px;border-radius:14px;background:#000;border:1px solid #2a2536;text-align:center;box-shadow:0 0 0 1px rgba(228,58,150,.25),0 8px 30px rgba(228,58,150,.18)}
-.sale[hidden]{display:none}
-.sale b{font-family:"Minecraft","Outfit",sans-serif;font-size:22px;letter-spacing:.05em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sale span{color:var(--muted);font-size:14px}
-.plan s{margin-right:6px;color:var(--muted);font-weight:500;text-decoration-color:#ff4545;text-decoration-thickness:2px}
 .banner{position:relative;display:flex;align-items:center;height:260px;margin:24px 0 20px;padding:32px 64px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#2a1636 url("../img/store-banner-final.png") center/cover;animation:slideIn .9s cubic-bezier(.2,.7,.2,1) both}
 .banner>div{position:relative;z-index:1}
 .b-sun{position:absolute;right:16%;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#ffe27a 0,rgba(255,210,100,.5) 45%,transparent 70%)}
@@ -289,7 +283,6 @@ a,button,label,summary,[role=button],.btn{cursor:url("../img/spear.png") 1 1,poi
 </aside>
 
 <main class="wrap">
-  <div class="sale" id="sale" hidden><b id="saleTxt"></b><span id="saleEnd"></span></div>
   <header class="banner" id="banner">
     <div><h1>Lucky<br>Crates</h1><p>GET SOME NOW!</p></div></header>
   <div style="display:flex;justify-content:center"><button class="ranks" id="ranksBtn" type="button"><i>i</i>How does the rank system work?</button><a class="p-link" id="pLink" href="../premium/" hidden>See what JES Premium has to offer &rsaquo;</a></div>
@@ -639,8 +632,6 @@ a,button,label,summary,[role=button],.btn{cursor:url("../img/spear.png") 1 1,poi
         return r.status===204?null:r.json();
       });
     }
-    // SALE: the price before the PayNow sale, or the normal price when there is no sale
-    function orig(p){return p.pricing.active_sale&&p.pricing.price_original>p.pricing.price_final?p.pricing.price_original:p.pricing.price_final}
     function money(c){return new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR"}).format(c/100)}
     function logout(){
       token=name=null;cart=null;
@@ -656,12 +647,6 @@ a,button,label,summary,[role=button],.btn{cursor:url("../img/spear.png") 1 1,poi
     api("/store/products",{guest:true}).then(function(list){
       var g=$("grid");g.textContent="";
       list.forEach(function(p){products[p.id]=p});
-      // SALE banner
-      var s=(list.find(function(p){return p.pricing&&p.pricing.active_sale})||{pricing:{}}).pricing.active_sale;
-      if(s){var pct=s.discount_type==="percent"?Math.round(s.discount_amount/10)+"% OFF":money(s.discount_amount)+" OFF";
-        $("saleTxt").textContent=s.name.replace(/\s*\d{4}$/,"")+": "+pct+" everything";
-        if(s.ends_at)$("saleEnd").textContent="Ends "+new Date(s.ends_at).toLocaleString("en-GB",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
-        $("sale").hidden=false}
       PACKAGES.forEach(function(k,n){var p=products[k.id];if(p)card(p,k,n,g)});
       premium();
     }).catch(function(){$("grid").innerHTML='<p class="msg">The store could not load. Please try again in a moment.</p>'});
@@ -675,7 +660,7 @@ a,button,label,summary,[role=button],.btn{cursor:url("../img/spear.png") 1 1,poi
         b.type="button";b.dataset.id=id;
         l.appendChild(el("b","",p.subscription_interval_value+" Month Premium"));
         l.appendChild(el("small","",money(mo)+" /mo"));
-        b.appendChild(l);var pv=el("span","",money(p.pricing.price_final));if(orig(p)>p.pricing.price_final)pv.insertBefore(el("s","",money(orig(p))),pv.firstChild);b.appendChild(pv);
+        b.appendChild(l);b.appendChild(el("span","",money(p.pricing.price_final)));
         if(id===PLANS[3])b.appendChild(el("i","","Best value"));
         b.addEventListener("click",function(){pick(id)});
         $("pPlans").appendChild(b);
@@ -694,7 +679,7 @@ a,button,label,summary,[role=button],.btn{cursor:url("../img/spear.png") 1 1,poi
       }
     }
     function pick(id){
-      var p=products[id],m=products[PLANS[0]],n=p.subscription_interval_value,full=Math.max(orig(m)*n,orig(p)),save=full-p.pricing.price_final;
+      var p=products[id],m=products[PLANS[0]],n=p.subscription_interval_value,full=m.pricing.price_final*n,save=full-p.pricing.price_final;
       plan=id;
       [].forEach.call($("pPlans").children,function(b){b.classList.toggle("on",b.dataset.id===id)});
       $("pImg").src=p.image_url;
@@ -702,7 +687,7 @@ a,button,label,summary,[role=button],.btn{cursor:url("../img/spear.png") 1 1,poi
       $("pMo").textContent=money(p.pricing.price_final/n)+" /mo";
       $("pPrice").textContent=money(p.pricing.price_final);
       $("pWas").textContent=save>0?money(full):"";
-      $("pSave").textContent=save>0?"Save "+money(save)+(p.pricing.active_sale?"":" over monthly"):"Renews every month. Cancel anytime.";
+      $("pSave").textContent=save>0?"Save "+money(save)+" over monthly":"Renews every month. Cancel anytime.";
     }
     $("pAdd").addEventListener("click",function(e){if(window.sparkle)window.sparkle(e.clientX,e.clientY);add(plan,true)});
     [].forEach.call(document.querySelectorAll("[data-tab]"),function(b,i,all){
@@ -728,7 +713,7 @@ a,button,label,summary,[role=button],.btn{cursor:url("../img/spear.png") 1 1,poi
         if(k.ribbon)c.appendChild(el("div","ribbon",k.ribbon));
         c.appendChild(el("h2","",p.name));
         var pr=el("div","price",money(p.pricing.price_final)),one=products[PACKAGES[0].id];
-        var was=orig(p);if(k.n&&one&&k.n>PACKAGES[0].n)was=Math.max(was,Math.round(orig(one)/PACKAGES[0].n*k.n));if(was>p.pricing.price_final)pr.insertBefore(el("s","was",money(was)),pr.firstChild);
+        if(k.n&&one&&k.n>PACKAGES[0].n){var was=Math.round(one.pricing.price_final/PACKAGES[0].n*k.n);if(was>p.pricing.price_final)pr.insertBefore(el("s","was",money(was)),pr.firstChild)}
         c.appendChild(pr);
         c.appendChild(el("p","",plain(p.description)));
         var b=el("button","btn","Add to cart");b.type="button";
