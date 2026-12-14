@@ -40,13 +40,75 @@ td{padding:7px 16px 7px 0}
 td:first-child{color:var(--text)}
 article ol{padding-left:22px;margin-bottom:12px;color:#d9d3e6}
 h2{margin-top:30px}
-.rar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 12px}
-.rar div{padding:14px 12px;text-align:center;background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px}
-.rar b{display:block;color:var(--c);font-size:16px}
-.rar span{color:var(--muted);font-size:13px}
-.lvl{color:var(--gold);letter-spacing:.1em}
-.tag{display:inline-block;padding:1px 8px;border-radius:999px;background:#231f2c;color:var(--muted);font-family:"Outfit",sans-serif;font-size:13px;letter-spacing:0;vertical-align:middle}
-@media(max-width:600px){.rar{grid-template-columns:1fr 1fr}}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+article .jump a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--text);font-size:14px;font-weight:600}
+article .jump a:hover{border-color:var(--pink);text-decoration:none}
+.lead{font-size:18px;color:var(--text)!important}
+.note{color:var(--muted)!important;font-size:15px}
+.dia{color:var(--gold);letter-spacing:.08em}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--pink);color:#fff;font-family:"Outfit",sans-serif;font-size:13px;letter-spacing:0;vertical-align:middle}
+.kbd{display:inline-block;padding:1px 8px;margin:0 2px;border:1px solid #4a4358;border-bottom-width:3px;border-radius:6px;background:#1d1926;color:var(--text);font-size:13.5px;font-weight:700;white-space:nowrap}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 10px}
+.steps3 div{position:relative;padding:18px 16px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
+.steps3 i{display:grid;place-items:center;width:30px;height:30px;margin-bottom:10px;border-radius:50%;background:var(--grad);color:#1a0f1a;font-style:normal;font-weight:800}
+.steps3 b{display:block;font-size:17px}
+.steps3 span{color:var(--muted);font-size:14.5px;line-height:1.45}
+.rcards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.rcards figure{margin:0;padding:12px;background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px}
+.rcards figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;margin-bottom:10px}
+.rcards figcaption b{color:var(--c);font-size:16px}
+.rcards img,.anat img,.swap img,.callout img{display:block;width:100%;height:auto;border-radius:6px}
+.anat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin:12px 0}
+.keys{list-style:none;padding:0!important;margin:0!important}
+.keys li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.keys li:last-child{border:0}
+.keys b{display:inline-block;min-width:74px;color:var(--gold)}
+.qbar{display:flex;height:22px;margin:12px 0 10px;border-radius:999px;overflow:hidden;gap:2px}
+.qkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:16px;font-size:14.5px;color:#d9d3e6}
+.qkey span{display:flex;align-items:center;gap:7px}
+.qkey i{width:11px;height:11px;border-radius:3px}
+.callout{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center;padding:14px;margin:8px 0 6px;background:linear-gradient(120deg,rgba(255,190,60,.12),rgba(228,58,150,.10));border:1px solid rgba(255,190,60,.35);border-radius:14px}
+.callout b{font-size:18px}
+.callout p{margin:4px 0 0!important}
+.stats,.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.facts{grid-template-columns:repeat(4,1fr)}
+.stats div,.facts div{padding:16px;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
+.stats b,.facts b{display:block;font-family:"Minecraft","Outfit",sans-serif;font-size:28px;line-height:1.2;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.facts b{font-size:22px}
+.stats span,.facts span{color:var(--muted);font-size:14.5px;line-height:1.45}
+.shot{display:block;width:100%;height:auto;margin:14px 0;border-radius:14px;border:1px solid var(--line)}
+.swap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;margin:16px 0}
+.swap figure{margin:0}
+.swap figcaption{margin-top:6px;color:var(--muted);font-size:14px;text-align:center}
+.arrows{display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--muted);text-align:center}
+.arrows em{font-style:normal;font-size:22px;color:var(--pink);font-weight:800}
+.ticks{list-style:none;padding:0!important}
+.ticks li{position:relative;padding-left:26px}
+.ticks li::before{content:"";position:absolute;left:4px;top:.55em;width:9px;height:9px;border-radius:2px;background:var(--grad);transform:rotate(45deg)}
+.pfilter{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.pfilter button{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);font-size:14px;font-weight:600}
+.pfilter button.on{border-color:var(--pink);background:rgba(228,58,150,.16)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-bottom:14px}
+.pl{margin:0;padding:8px 6px 10px;text-align:center;background:var(--bg2);border:1px solid var(--line);border-bottom:3px solid var(--c);border-radius:12px}
+.pl img{display:block;width:88px;height:88px;margin:0 auto 4px}
+.pl figcaption{font-size:13.5px;font-weight:600;line-height:1.25}
+.pl small{display:block;color:var(--c);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.pl.leg{--c:#ffbe3c}.pl.epi{--c:#c77dff}
+.pl[hidden]{display:none}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end;margin:16px 0 10px;text-align:center}
+.podium div{padding:16px 10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px 14px 6px 6px}
+.podium .p1{padding:26px 12px 22px;border-color:rgba(255,190,60,.5);background:linear-gradient(180deg,rgba(255,190,60,.16),var(--bg2))}
+.podium i{display:block;color:var(--muted);font-style:normal;font-weight:700;font-size:14px}
+.podium b{display:block;margin:4px 0;font-size:34px;line-height:1.1;color:var(--text)}
+.podium .p1 b{font-size:44px;color:var(--gold)}
+.podium b.star{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.podium span{color:var(--muted);font-size:13.5px;line-height:1.4}
+.podium-more{margin-bottom:14px;color:var(--muted);font-size:14.5px;text-align:center}
+.podium-more b{color:var(--text)}
+@media(max-width:800px){.rcards{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.steps3,.stats{grid-template-columns:1fr}.steps3 div,.stats div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.steps3 i{grid-row:span 2;margin:0}.stats b{grid-row:span 2;min-width:84px}
+.anat{grid-template-columns:1fr}.callout{grid-template-columns:1fr}.swap{grid-template-columns:1fr}.arrows{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:6px 16px}.arrows em{display:inline-block;transform:rotate(90deg)}
+.pgrid{grid-template-columns:repeat(3,1fr);gap:8px}.pl img{width:72px;height:72px}.podium b{font-size:26px}.podium .p1 b{font-size:34px}.lead{font-size:16.5px}}
 </style>
 <link rel="stylesheet" href="../../studio.css?v=3">
 <meta property="og:image" content="https://www.jes.earth/img/share.jpg?v=2">
@@ -128,83 +190,206 @@ h2{margin-top:30px}
     <div class="whead">
       <div>
       <h1>Lucky Crates</h1>
-      <p>Open a Lucky Crate, spin the roulette and win a collectible decorative head. There are around 94,000 of them: mobs, food, blocks, characters, Pok&eacute;mon, anime and more. Every head you win is signed with your name and the day you found it.</p>
+      <p>Spin the roulette, win a collectible head. There are around 94,000 to collect, signed with your name.</p>
+      <div class="jump"><a href="#rarity">Rarities</a><a href="#head">Reading a head</a><a href="#plushies">Plushies</a><a href="#gallery">All 88 plushies</a><a href="#master">Lucky Master</a></div>
       </div>
       <img class="wpal" src="../../img/renders/jester-shrug.webp" alt="" width="200" height="420">
     </div>
-<h2>Getting a Lucky Crate</h2>
-<p>Lucky Crates are sold in the <a href="../../store/">store</a>.</p>
-<p>When you open one, a <b>Lucky Crate</b> roulette spins and stops on a rarity. Then a result screen shows the head you won.</p>
 
-<h2>Rarities</h2>
-<p>Every head has one of four rarities, from lowest to highest. The crate decides the rarity, and better-known, more popular heads sit in the higher ones.</p>
-<div class="rar">
-  <div style="--c:#b4b4b4"><b>Common</b><span>Gray</span></div>
-  <div style="--c:#5aa9ff"><b>Rare</b><span>Blue</span></div>
-  <div style="--c:#c77dff"><b>Epic</b><span>Purple</span></div>
-  <div style="--c:#ffbe3c"><b>Legendary</b><span>Gold</span></div>
+<div class="steps3">
+  <div><i>1</i><b>Buy a crate</b><span>In the <a href="../../store/">store</a></span></div>
+  <div><i>2</i><b>Spin</b><span>The roulette stops on a rarity</span></div>
+  <div><i>3</i><b>Get a head</b><span>Mobs, food, blocks, characters, Pok&eacute;mon, anime&hellip;</span></div>
 </div>
-<p>The rarity is always the last line on the head.</p>
 
-<h2>What's on every head</h2>
-<p>Each head you win shows this, and keeps all of it when you place it and break it again:</p>
-<table class="t"><thead><tr><th>Line</th><th>What it means</th></tr></thead><tbody>
-<tr><td>Level</td><td>1 to 5 <span class="lvl">&#9670;</span>. Common 1, Rare 2, Epic 3, Legendary 4, plus 1 extra if the quality is Mint. That makes a Mint Legendary the only level 5 head.</td></tr>
-<tr><td>Found</td><td>The date it was won, like Dec 14, 2026</td></tr>
-<tr><td>By</td><td>The player who opened it</td></tr>
-<tr><td>Quality</td><td>How well kept it is (see below)</td></tr>
-<tr><td>Rarity</td><td>Common, Rare, Epic or Legendary</td></tr>
-</tbody></table>
+<h2 id="rarity">Rarities</h2>
+<p class="lead">Four rarities. The rarer it is, the more famous the head. The rarity is the last line on the head.</p>
+<div class="rcards">
+  <figure style="--c:#b4b4b4"><figcaption><b>Common</b><span class="dia">&#9670;</span></figcaption><img src="../../img/lucky-crates/lore-common.webp" alt="Sunken Skeleton, level 1, Common" width="390" height="252" loading="lazy"></figure>
+  <figure style="--c:#5aa9ff"><figcaption><b>Rare</b><span class="dia">&#9670;&#9670;</span></figcaption><img src="../../img/lucky-crates/lore-rare.webp" alt="Kermit, level 2, Rare" width="386" height="248" loading="lazy"></figure>
+  <figure style="--c:#c77dff"><figcaption><b>Epic</b><span class="dia">&#9670;&#9670;&#9670;</span></figcaption><img src="../../img/lucky-crates/lore-epic.webp" alt="Marvin the Martian, level 3, Epic" width="422" height="251" loading="lazy"></figure>
+  <figure style="--c:#ffbe3c"><figcaption><b>Legendary</b><span class="dia">&#9670;&#9670;&#9670;&#9670;</span></figcaption><img src="../../img/lucky-crates/lore-legendary.webp" alt="Leap Year Dragon, level 4, Legendary" width="420" height="240" loading="lazy"></figure>
+</div>
+
+<h2 id="head">Reading a head</h2>
+<div class="anat">
+  <img src="../../img/lucky-crates/lore-head-charizard.webp" alt="Charizard head: level 4, found Dec 14 2026, by ciel0beats, Minimal Wear, Shift-Click to get the plushie, Legendary" width="527" height="282" loading="lazy">
+  <ul class="keys">
+    <li><b>Level</b> 1 to 5 <span class="dia">&#9670;</span>. One per rarity step, +1 if Mint.</li>
+    <li><b>Found</b> The day it was won.</li>
+    <li><b>By</b> Who opened it.</li>
+    <li><b>Quality</b> How well kept it is.</li>
+    <li><b>Rarity</b> Always the last line.</li>
+  </ul>
+</div>
+<p class="note">Heads keep all of this when you place them and break them again.</p>
+
 <h3>Quality</h3>
-<table class="t"><thead><tr><th>Quality</th><th>Chance</th></tr></thead><tbody>
-<tr><td>Mint</td><td>5%</td></tr>
-<tr><td>Minimal Wear</td><td>30%</td></tr>
-<tr><td>Normal Wear</td><td>45%</td></tr>
-<tr><td>Well Worn</td><td>10%</td></tr>
-<tr><td>Worn</td><td>10%</td></tr>
-</tbody></table>
+<div class="qbar" role="img" aria-label="Mint 5%, Minimal Wear 30%, Normal Wear 45%, Well Worn 10%, Worn 10%">
+  <span style="flex:5;background:#ffbe3c" title="Mint 5%"></span><span style="flex:30;background:#c64dff" title="Minimal Wear 30%"></span><span style="flex:45;background:#8f8aa0" title="Normal Wear 45%"></span><span style="flex:10;background:#6a6478" title="Well Worn 10%"></span><span style="flex:10;background:#4c475a" title="Worn 10%"></span>
+</div>
+<div class="qkey">
+  <span><i style="background:#ffbe3c"></i>Mint <b>5%</b></span>
+  <span><i style="background:#c64dff"></i>Minimal Wear <b>30%</b></span>
+  <span><i style="background:#8f8aa0"></i>Normal Wear <b>45%</b></span>
+  <span><i style="background:#6a6478"></i>Well Worn <b>10%</b></span>
+  <span><i style="background:#4c475a"></i>Worn <b>10%</b></span>
+</div>
+<div class="callout">
+  <img src="../../img/lucky-crates/lore-mint-level5.webp" alt="Wool Winnie the Pooh, level 5, Mint, Legendary" width="467" height="262" loading="lazy">
+  <div><b>The rarest of all</b><p>Only a <b>Mint Legendary</b> reaches level 5.</p></div>
+</div>
 
-<h2>Pok&Eacute;mon and anime heads</h2>
-<ul>
-  <li><b>1 in 4</b> Lucky Crates gives a <b>Pok&eacute;mon</b> head, and another <b>1 in 4</b> gives an <b>anime, cartoon or popular series</b> head.</li>
-  <li>These are always <b>Rare or better</b>, even from a Common crate.</li>
-  <li>A Pok&eacute;mon's rarity depends on how popular it is, not on whether it's a Legendary Pok&eacute;mon in the games. For example, Pikachu, Charizard, Eevee, Umbreon, Mewtwo, Arceus and Mimikyu are Legendary rewards, while Kyogre and the legendary dogs are Epic.</li>
-  <li>All versions of the same Pok&eacute;mon (shiny, mega, card) have the same rarity.</li>
+<h2>Pok&Eacute;mon and anime</h2>
+<div class="stats">
+  <div><b>1 in 4</b><span>crates gives a Pok&eacute;mon head</span></div>
+  <div><b>1 in 4</b><span>gives an anime, cartoon or series head</span></div>
+  <div><b>Rare+</b><span>always, even from a Common crate</span></div>
+</div>
+<p class="note">Pok&eacute;mon rarity goes by popularity, not by the games. Pikachu, Charizard, Eevee, Umbreon, Mewtwo, Arceus and Mimikyu are Legendary. Kyogre and the legendary dogs are Epic. Shiny, mega and card versions share the same rarity.</p>
+
+<h2 id="plushies">Pok&Eacute;mon plushies <span class="tag">New</span></h2>
+<img class="shot" src="../../img/lucky-crates/placed.webp" alt="Charizard and Mewtwo plushies placed on a table" width="1400" height="739" loading="lazy">
+<p class="lead">Epic and Legendary Pok&eacute;mon heads can become a plushie you can place. Look for <b>Shift-Click to get the plushie</b> on the head.</p>
+
+<div class="swap">
+  <figure><img src="../../img/lucky-crates/lore-head-charizard.webp" alt="Charizard head" width="527" height="282" loading="lazy"><figcaption>Head</figcaption></figure>
+  <div class="arrows">
+    <div><span class="kbd">Shift</span>+<span class="kbd">Left Click</span> &times;2 <em>&rarr;</em></div>
+    <div><em>&larr;</em> <span class="kbd">Shift</span>+<span class="kbd">Left Click</span> &times;2</div>
+  </div>
+  <figure><img src="../../img/lucky-crates/lore-plushie-charizard.webp" alt="Charizard plushie with the same level, date, finder and quality" width="582" height="286" loading="lazy"><figcaption>Plushie</figcaption></figure>
+</div>
+<ul class="ticks">
+  <li>Click twice within <b>3 seconds</b> to confirm.</li>
+  <li>Same level, date, finder, quality and rarity. Nothing is rerolled, both ways.</li>
+  <li>Placed plushie? <span class="kbd">Shift</span>+<span class="kbd">Right Click</span> it twice to get the head back.</li>
+  <li>Breaking a placed plushie drops it with the head still inside.</li>
 </ul>
 
-<h2>Pok&Eacute;mon plushies <span class="tag">New</span></h2>
-<p><b>506 Pok&eacute;mon heads</b>, from 88 Epic and Legendary Pok&eacute;mon, can be turned into that Pok&eacute;mon's <b>plushie</b>. You can tell which ones by the gray line <b>Shift-Click to get the plushie</b> just above the rarity.</p>
-<h3>Head to plushie</h3>
-<ol>
-  <li>Hold the head in your hand.</li>
-  <li>Press <b>Shift + Left Click</b>.</li>
-  <li>Do it again within <b>3 seconds</b> to confirm.</li>
-</ol>
-<p>The plushie keeps everything from the head: level, found date, who found it, quality and rarity. A head and its plushie always have the same rarity. You can place plushies as decoration.</p>
-<h3>Plushie back to head</h3>
-<ul>
-  <li><b>In your hand:</b> Shift + Left Click it, twice to confirm.</li>
-  <li><b>Placed:</b> Shift + Right Click it, twice to confirm.</li>
-</ul>
-<p>You get the exact same head back. Nothing is rerolled.</p>
-<h3>Good to know</h3>
-<ul>
-  <li>Breaking a placed plushie drops it with its head still inside.</li>
-  <li>Shiny and mega heads give the normal plushie. Ho-Oh, Dialga, Palkia and Giratina give <b>big</b> plushies.</li>
-  <li>Pok&eacute;mon that have a plushie drop <b>3 times more often</b> than other Pok&eacute;mon of the same rarity.</li>
-  <li>Some Pok&eacute;mon have no plushie, like Mimikyu and every Rare Pok&eacute;mon. Their heads stay heads.</li>
-  <li>Plushies handed out directly by staff, instead of made from a head, can't be turned into a head.</li>
-</ul>
+<div class="swap">
+  <figure><img src="../../img/lucky-crates/lore-head-pikachu-costume.webp" alt="Girl in Pikachu Costume head, Legendary" width="560" height="290" loading="lazy"><figcaption>Any head of that Pok&eacute;mon&hellip;</figcaption></figure>
+  <div class="arrows"><div><em>&rarr;</em></div></div>
+  <figure><img src="../../img/lucky-crates/lore-plushie-pikachu.webp" alt="Pikachu plushie, Legendary" width="597" height="285" loading="lazy"><figcaption>&hellip;gives its plushie</figcaption></figure>
+</div>
+<img class="shot" src="../../img/lucky-crates/room.webp" alt="A Pikachu plushie placed in a room, with Lucky Crate heads in the hotbar" width="1400" height="739" loading="lazy">
 
-<h2>Lucky Master</h2>
-<p>Type <code>/luckymaster</code> or <code>/lm</code> to see this month's top Lucky Crate openers, your own position, and how many opens you need to reach the next place. A green &uarr; or red &darr; arrow shows who moved up or down.</p>
-<p>Whoever opens the most Lucky Crates in a calendar month becomes the <b>Lucky Master</b>. The month resets on Europe/Madrid time.</p>
-<table class="t"><thead><tr><th>Place</th><th>Monthly prize</th></tr></thead><tbody>
-<tr><td>1st</td><td>A permanent, very rare fallen star &#9732; badge</td></tr>
-<tr><td>2nd</td><td>64 Lucky Crates</td></tr>
-<tr><td>3rd to 5th</td><td>32 Lucky Crates</td></tr>
-<tr><td>6th and 7th</td><td>16 Lucky Crates</td></tr>
-</tbody></table>
+<div class="facts">
+  <div><b>3&times;</b><span>Pok&eacute;mon with a plushie drop 3 times more often than others of the same rarity</span></div>
+  <div><b>Big</b><span>Ho-Oh, Dialga, Palkia and Giratina give big plushies</span></div>
+  <div><b>Shiny / mega</b><span>give the normal plushie</span></div>
+  <div><b>No plushie</b><span>Mimikyu and all Rare Pok&eacute;mon stay heads</span></div>
+</div>
+<p class="note">Plushies given out directly by staff can't be turned into a head.</p>
+
+<h2 id="gallery">All 88 plushies</h2>
+<div class="pfilter" role="group" aria-label="Filter plushies">
+  <button type="button" class="on" data-f="all">All</button><button type="button" data-f="legendary">Legendary</button><button type="button" data-f="epic">Epic</button><button type="button" data-f="big">Big</button>
+</div>
+<div class="pgrid" id="pgrid">
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/bulbasaur.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Bulbasaur<small>legendary</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/ivysaur.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Ivysaur<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/venusaur.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Venusaur<small>epic</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/charmander.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Charmander<small>legendary</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/charmeleon.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Charmeleon<small>epic</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/charizard.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Charizard<small>legendary</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/squirtle.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Squirtle<small>legendary</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/wartortle.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Wartortle<small>epic</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/blastoise.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Blastoise<small>legendary</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/pikachu.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Pikachu<small>legendary</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/raichu.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Raichu<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/vulpix.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Vulpix<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/ninetales.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Ninetales<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/jigglypuff.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Jigglypuff<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/meowth.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Meowth<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/psyduck.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Psyduck<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/ponyta.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Ponyta<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/slowpoke.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Slowpoke<small>epic</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/gengar.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Gengar<small>legendary</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/cubone.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Cubone<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/scyther.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Scyther<small>epic</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/magikarp.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Magikarp<small>legendary</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/ditto.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Ditto<small>epic</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/eevee.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Eevee<small>legendary</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/vaporeon.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Vaporeon<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/jolteon.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Jolteon<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/flareon.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Flareon<small>epic</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/snorlax.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Snorlax<small>legendary</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/dratini.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Dratini<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/dragonite.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Dragonite<small>epic</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/mewtwo.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Mewtwo<small>legendary</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/mew.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Mew<small>legendary</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/chikorita.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Chikorita<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/meganium.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Meganium<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/cyndaquil.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Cyndaquil<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/totodile.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Totodile<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/pichu.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Pichu<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/togepi.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Togepi<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/espeon.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Espeon<small>epic</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/umbreon.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Umbreon<small>legendary</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/suicune.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Suicune<small>epic</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/lugia.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Lugia<small>legendary</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary big"><img src="../../img/lucky-crates/plush/big_ho-oh.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Big Ho-Oh<small>legendary</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/celebi.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Celebi<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/treecko.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Treecko<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/grovyle.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Grovyle<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/torchic.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Torchic<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/combusken.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Combusken<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/mudkip.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Mudkip<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/marshtomp.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Marshtomp<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/swampert.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Swampert<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/latias.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Latias<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/latios.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Latios<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/kyogre.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Kyogre<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/groudon.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Groudon<small>epic</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/rayquaza.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Rayquaza<small>legendary</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/jirachi.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Jirachi<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/turtwig.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Turtwig<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/chimchar.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Chimchar<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/monferno.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Monferno<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/piplup.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Piplup<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/prinplup.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Prinplup<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/riolu.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Riolu<small>epic</small></figcaption></figure>
+  <figure class="pl leg" data-t="legendary"><img src="../../img/lucky-crates/plush/lucario.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Lucario<small>legendary</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic big"><img src="../../img/lucky-crates/plush/big_dialga.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Big Dialga<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic big"><img src="../../img/lucky-crates/plush/big_palkia.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Big Palkia<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic big"><img src="../../img/lucky-crates/plush/big_giratina.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Big Giratina<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/manaphy.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Manaphy<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/shaymin.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Shaymin<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/snivy.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Snivy<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/servine.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Servine<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/tepig.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Tepig<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/oshawott.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Oshawott<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/dewott.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Dewott<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/zorua.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Zorua<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/meloetta.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Meloetta<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/chespin.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Chespin<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/quilladin.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Quilladin<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/fennekin.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Fennekin<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/froakie.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Froakie<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/frogadier.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Frogadier<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/dedenne.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Dedenne<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/rowlet.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Rowlet<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/litten.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Litten<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/popplio.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Popplio<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/zeraora.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Zeraora<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/koraidon.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Koraidon<small>epic</small></figcaption></figure>
+  <figure class="pl epi" data-t="epic"><img src="../../img/lucky-crates/plush/miraidon.webp" alt="" width="176" height="176" loading="lazy"><figcaption>Miraidon<small>epic</small></figcaption></figure>
+</div>
+
+<h2 id="master">Lucky Master</h2>
+<p class="lead">Open the most Lucky Crates in a month to become the <b>Lucky Master</b>. Check the ranking with <code>/lm</code>.</p>
+<div class="podium">
+  <div class="p2"><i>2nd</i><b>64</b><span>Lucky Crates</span></div>
+  <div class="p1"><i>1st</i><b class="star">&#9732;&#65039;</b><span>Fallen star badge, permanent and very rare</span></div>
+  <div class="p3"><i>3rd&ndash;5th</i><b>32</b><span>Lucky Crates</span></div>
+</div>
+<div class="podium-more"><span><b>6th&ndash;7th</b> 16 Lucky Crates</span></div>
+<ul class="ticks">
+  <li><code>/luckymaster</code> or <code>/lm</code> shows the top openers, your place and how many opens you need to climb.</li>
+  <li>Green &uarr; and red &darr; show who moved up or down.</li>
+  <li>Resets every calendar month, Europe/Madrid time.</li>
+</ul>
   </article>
 </div>
 
@@ -226,6 +411,11 @@ h2{margin-top:30px}
   </footer>
 </div>
 
+<script>
+document.querySelectorAll(".pfilter button").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll(".pfilter button").forEach(function(x){x.classList.toggle("on",x===b)});
+  var f=b.dataset.f;document.querySelectorAll("#pgrid .pl").forEach(function(p){p.hidden=f!=="all"&&p.dataset.t.split(" ").indexOf(f)<0})})});
+</script>
 <script src="../../site.js?v=2"></script>
 <script src="../../studio.js"></script>
 <script src="../../cursor.js"></script>
