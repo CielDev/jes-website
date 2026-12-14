@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky Crates | JES Wiki</title>
+<meta name="description" content="How to brew on Just an Earth Server: fermenting, distilling, aging in barrels, and every drink recipe with its ingredients.">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site.css?v=10">
+<style>
+@font-face{font-family:"Minecraft";src:url("../../fonts/MinecraftClassic-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+.doc{display:grid;grid-template-columns:220px 1fr;gap:40px;padding-top:40px;padding-bottom:56px;max-width:1100px}
+aside.side{position:sticky;top:88px;align-self:start}
+aside.side a{display:block;padding:6px 12px;border-left:2px solid var(--line);color:var(--muted)}
+aside.side a:hover,aside.side a.on{border-color:var(--pink);color:var(--text)}
+article{min-width:0}
+section{padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+section:last-child{border:0}
+h2{font-size:26px;margin-bottom:10px}
+h3{font-size:19px;margin:16px 0 8px}
+article p,article ul{margin-bottom:12px;color:#d9d3e6}
+article ul{padding-left:22px}
+article li{margin-bottom:6px}
+article a{color:#ff7fc2}
+article a:hover{text-decoration:underline}
+table{border-collapse:collapse;margin-bottom:14px}
+td{padding:6px 24px 6px 0;border-bottom:1px solid var(--line)}
+td:first-child{color:var(--muted)}
+h1{margin-bottom:24px}
+@media(max-width:800px){.doc{grid-template-columns:1fr;gap:20px}aside.side{position:static;display:flex;flex-wrap:wrap;gap:6px}aside.side a{padding:4px 10px;border:1px solid var(--line);border-radius:8px;font-size:15px}}
+td code{white-space:normal}
+.crumb{margin-bottom:10px;color:var(--muted);font-size:15px}
+.crumb a{color:var(--muted)}
+.t{width:100%}
+th{padding:6px 16px 6px 0;border-bottom:1px solid var(--line);color:var(--muted);text-align:left;font-weight:600}
+td{padding:7px 16px 7px 0}
+td:first-child{color:var(--text)}
+article ol{padding-left:22px;margin-bottom:12px;color:#d9d3e6}
+h2{margin-top:30px}
+.rar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 12px}
+.rar div{padding:14px 12px;text-align:center;background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px}
+.rar b{display:block;color:var(--c);font-size:16px}
+.rar span{color:var(--muted);font-size:13px}
+.lvl{color:var(--gold);letter-spacing:.1em}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;background:#231f2c;color:var(--muted);font-family:"Outfit",sans-serif;font-size:13px;letter-spacing:0;vertical-align:middle}
+@media(max-width:600px){.rar{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="stylesheet" href="../../studio.css?v=3">
+<meta property="og:image" content="https://www.jes.earth/img/share.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+    <a class="brand" href="../../"><img src="../../img/logo.png" alt="Just an Earth Server"></a>
+    <div class="links">
+      <div class="dd">
+        <button type="button">Community ▾</button>
+        <ul>
+          <li><a href="https://discord.gg/8ngbqfhkWt" target="_blank" rel="noopener">Discord</a></li>
+          <li><a href="https://jes.fandom.com/" target="_blank" rel="noopener">History Wiki</a></li>
+          <li><a href="https://www.youtube.com/@JustAnEarthServer" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.tiktok.com/@justanearthserver" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+      <a href="../../store/">Store</a>
+      <a class="on" href="../../wiki/">Wiki</a>
+      <a href="../../map/">Map</a>
+      <a class="nav-prem" href="../../premium/">Premium</a>
+      <a href="../../how-to-join/">How to Join</a>
+    </div>
+    <a class="btn" href="../../how-to-join/">Play Now</a>
+  </div>
+</nav>
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Menu">
+  <div class="dr-top">
+    <a href="../../"><img src="../../img/logo.png" alt="Just an Earth Server"></a>
+    <button class="dr-close" id="drClose" type="button" aria-label="Close menu">&times;</button>
+  </div>
+  <a href="../../store/">Store</a>
+  <a class="on" href="../../wiki/">Wiki</a>
+  <a href="../../map/">Map</a>
+  <a class="nav-prem" href="../../premium/">Premium</a>
+  <a href="../../how-to-join/">How to Join</a>
+  <small>Community</small>
+  <a href="https://discord.gg/8ngbqfhkWt" target="_blank" rel="noopener">Discord</a>
+  <a href="https://jes.fandom.com/" target="_blank" rel="noopener">History Wiki</a>
+  <a href="https://www.youtube.com/@JustAnEarthServer" target="_blank" rel="noopener">YouTube</a>
+  <a href="https://www.tiktok.com/@justanearthserver" target="_blank" rel="noopener">TikTok</a>
+</aside>
+
+<div class="wrap doc">
+  <aside class="side" aria-label="Wiki pages">
+    <a href="../../wiki/">Welcome</a>
+    <a href="../../wiki/ip/">How to join</a>
+    <a href="../../wiki/town/">Town guide</a>
+    <a href="../../wiki/how-to-claim-land/">Claiming land</a>
+    <a href="../../wiki/nation/">Nation guide</a>
+    <a href="../../wiki/map/">Map guide</a>
+    <a href="../../wiki/how-to-teleport/">Teleporting</a>
+    <a href="../../wiki/chat/">Chat</a>
+    <a href="../../wiki/gold/">Gold</a>
+    <a href="../../wiki/shops/">Shops</a>
+    <a href="../../wiki/quarters/">Quarters</a>
+    <a href="../../wiki/mcmmo/">mcMMO</a>
+    <a href="../../wiki/ranks/">Ranks and store</a>
+    <a href="../../wiki/jes-premium/">JES Premium</a>
+    <a class="on" href="../../wiki/lucky-crates/">Lucky Crates</a>
+    <a href="../../wiki/rules/">Server rules</a>
+    <details class="side-misc">
+      <summary>Misc</summary>
+      <a href="../../wiki/crafting-recipes/">Crafting recipes</a>
+      <a href="../../wiki/elevators/">Elevators</a>
+      <a href="../../wiki/brewery/">Brewery</a>
+      <a href="../../wiki/armor-stand-editor/">Armor Stand Editor</a>
+    </details>
+  </aside>
+  <article>
+    <div class="crumb"><a href="../../wiki/">Wiki</a> &rsaquo; Lucky Crates</div>
+    <div class="whead">
+      <div>
+      <h1>Lucky Crates</h1>
+      <p>Open a Lucky Crate, spin the roulette and win a collectible decorative head. There are around 94,000 of them: mobs, food, blocks, characters, Pok&eacute;mon, anime and more. Every head you win is signed with your name and the day you found it.</p>
+      </div>
+      <img class="wpal" src="../../img/renders/jester-shrug.webp" alt="" width="200" height="420">
+    </div>
+<h2>Getting a Lucky Crate</h2>
+<p>Lucky Crates are sold in the <a href="../../store/">store</a>.</p>
+<p>When you open one, a <b>Lucky Crate</b> roulette spins and stops on a rarity. Then a result screen shows the head you won.</p>
+
+<h2>Rarities</h2>
+<p>Every head has one of four rarities, from lowest to highest. The crate decides the rarity, and better-known, more popular heads sit in the higher ones.</p>
+<div class="rar">
+  <div style="--c:#b4b4b4"><b>Common</b><span>Gray</span></div>
+  <div style="--c:#5aa9ff"><b>Rare</b><span>Blue</span></div>
+  <div style="--c:#c77dff"><b>Epic</b><span>Purple</span></div>
+  <div style="--c:#ffbe3c"><b>Legendary</b><span>Gold</span></div>
+</div>
+<p>The rarity is always the last line on the head.</p>
+
+<h2>What's on every head</h2>
+<p>Each head you win shows this, and keeps all of it when you place it and break it again:</p>
+<table class="t"><thead><tr><th>Line</th><th>What it means</th></tr></thead><tbody>
+<tr><td>Level</td><td>1 to 5 <span class="lvl">&#9670;</span>. Common 1, Rare 2, Epic 3, Legendary 4, plus 1 extra if the quality is Mint. That makes a Mint Legendary the only level 5 head.</td></tr>
+<tr><td>Found</td><td>The date it was won, like Dec 14, 2026</td></tr>
+<tr><td>By</td><td>The player who opened it</td></tr>
+<tr><td>Quality</td><td>How well kept it is (see below)</td></tr>
+<tr><td>Rarity</td><td>Common, Rare, Epic or Legendary</td></tr>
+</tbody></table>
+<h3>Quality</h3>
+<table class="t"><thead><tr><th>Quality</th><th>Chance</th></tr></thead><tbody>
+<tr><td>Mint</td><td>5%</td></tr>
+<tr><td>Minimal Wear</td><td>30%</td></tr>
+<tr><td>Normal Wear</td><td>45%</td></tr>
+<tr><td>Well Worn</td><td>10%</td></tr>
+<tr><td>Worn</td><td>10%</td></tr>
+</tbody></table>
+
+<h2>Pok&Eacute;mon and anime heads</h2>
+<ul>
+  <li><b>1 in 4</b> Lucky Crates gives a <b>Pok&eacute;mon</b> head, and another <b>1 in 4</b> gives an <b>anime, cartoon or popular series</b> head.</li>
+  <li>These are always <b>Rare or better</b>, even from a Common crate.</li>
+  <li>A Pok&eacute;mon's rarity depends on how popular it is, not on whether it's a Legendary Pok&eacute;mon in the games. For example, Pikachu, Charizard, Eevee, Umbreon, Mewtwo, Arceus and Mimikyu are Legendary rewards, while Kyogre and the legendary dogs are Epic.</li>
+  <li>All versions of the same Pok&eacute;mon (shiny, mega, card) have the same rarity.</li>
+</ul>
+
+<h2>Pok&Eacute;mon plushies <span class="tag">New</span></h2>
+<p><b>506 Pok&eacute;mon heads</b>, from 88 Epic and Legendary Pok&eacute;mon, can be turned into that Pok&eacute;mon's <b>plushie</b>. You can tell which ones by the gray line <b>Shift-Click to get the plushie</b> just above the rarity.</p>
+<h3>Head to plushie</h3>
+<ol>
+  <li>Hold the head in your hand.</li>
+  <li>Press <b>Shift + Left Click</b>.</li>
+  <li>Do it again within <b>3 seconds</b> to confirm.</li>
+</ol>
+<p>The plushie keeps everything from the head: level, found date, who found it, quality and rarity. A head and its plushie always have the same rarity. You can place plushies as decoration.</p>
+<h3>Plushie back to head</h3>
+<ul>
+  <li><b>In your hand:</b> Shift + Left Click it, twice to confirm.</li>
+  <li><b>Placed:</b> Shift + Right Click it, twice to confirm.</li>
+</ul>
+<p>You get the exact same head back. Nothing is rerolled.</p>
+<h3>Good to know</h3>
+<ul>
+  <li>Breaking a placed plushie drops it with its head still inside.</li>
+  <li>Shiny and mega heads give the normal plushie. Ho-Oh, Dialga, Palkia and Giratina give <b>big</b> plushies.</li>
+  <li>Pok&eacute;mon that have a plushie drop <b>3 times more often</b> than other Pok&eacute;mon of the same rarity.</li>
+  <li>Some Pok&eacute;mon have no plushie, like Mimikyu and every Rare Pok&eacute;mon. Their heads stay heads.</li>
+  <li>Plushies handed out directly by staff, instead of made from a head, can't be turned into a head.</li>
+</ul>
+
+<h2>Lucky Master</h2>
+<p>Type <code>/luckymaster</code> or <code>/lm</code> to see this month's top Lucky Crate openers, your own position, and how many opens you need to reach the next place. A green &uarr; or red &darr; arrow shows who moved up or down.</p>
+<p>Whoever opens the most Lucky Crates in a calendar month becomes the <b>Lucky Master</b>. The month resets on Europe/Madrid time.</p>
+<table class="t"><thead><tr><th>Place</th><th>Monthly prize</th></tr></thead><tbody>
+<tr><td>1st</td><td>A permanent, very rare fallen star &#9732; badge</td></tr>
+<tr><td>2nd</td><td>64 Lucky Crates</td></tr>
+<tr><td>3rd to 5th</td><td>32 Lucky Crates</td></tr>
+<tr><td>6th and 7th</td><td>16 Lucky Crates</td></tr>
+</tbody></table>
+  </article>
+</div>
+
+<div class="studio-wrap">
+  <footer class="studio">
+    <img src="../../img/logo.png" alt="">
+    <div class="s-mid">
+      <button class="ipbox" id="ipBox" type="button" title="Click to copy"><b id="ipText">jes.earth</b><span id="onlineNow">–</span></button>
+    <div class="s-text">Just an Earth Server, powered by <b>Ciel Studios</b><small>© Ciel Studios. All rights reserved.</small></div>
+    </div>
+    <div class="s-side">
+    <div class="socials">
+      <a href="https://discord.gg/8ngbqfhkWt" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.8732.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+      <a href="https://www.youtube.com/@JustAnEarthServer" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      <a href="https://www.tiktok.com/@justanearthserver" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+    </div>
+    <div class="s-text">Support: <b>ciel0forwork@gmail.com</b></div>
+    </div>
+  </footer>
+</div>
+
+<script src="../../site.js?v=2"></script>
+<script src="../../studio.js"></script>
+<script src="../../cursor.js"></script>
+</body>
+</html>
