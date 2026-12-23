@@ -2,7 +2,7 @@
   var PER=20, DAY=864e5;
   var kinds={b:"Ban",m:"Mute",w:"Warn",k:"Kick"}, tabs={bans:"b",mutes:"m",warns:"w",kicks:"k"};
   var stat={a:"Active",x:"Expired",r:"Removed"}, filters={active:"a",expired:"x",removed:"r"};
-  var all=[], people=[], byUuid={}, hits=[], sel=-1;
+  var all=[], people=[], byUuid={}, hits=[], sel=-1, changed=0;
   var $=function(id){return document.getElementById(id)};
 
   // names and reasons are typed by players, so text only, never innerHTML
@@ -14,7 +14,7 @@
   }
 
   function head(pl){
-    var box=el("span","hd",pl.name.replace(/^\./,"").charAt(0).toUpperCase());
+    var box=el("span","hd",pl.name.replace(/^[._]/,"").charAt(0).toUpperCase());
     box.setAttribute("aria-hidden","true");
     // floodgate uuids have no skin on mojang's side, the letter stays for bedrock players
     if(pl.uuid.indexOf("00000000-0000")!==0){
@@ -223,8 +223,8 @@
     var id=s.replace(/-/g,""), uuidish=/^[0-9a-f]{6,}$/.test(id);
     var rank=function(x){
       if(x.low===s)return 0;
-      // bedrock names start with a dot nobody types
-      if(x.low.replace(/^\./,"").indexOf(s)===0)return 1;
+      // bedrock names start with a _ (or a dot) nobody types
+      if(x.low.replace(/^[._]/,"").indexOf(s)===0)return 1;
       return x.low.indexOf(s)>=0?2:uuidish&&x.id.indexOf(id)===0?3:9;
     };
     hits=people.map(function(x){return [rank(x),x]}).filter(function(r){return r[0]<9})
@@ -269,10 +269,17 @@
   addEventListener("popstate",function(){if(all.length)draw()});
 
   function show(id){["wait","fail","view"].forEach(function(x){$(x).hidden=x!==id})}
+  function fresh(){
+    if(!changed)return;
+    // server clock can be a bit ahead of the visitors
+    var ms=Math.max(0,Date.now()-changed);
+    $("fresh").textContent="Last change "+(ms<6e4?"just now":span(ms)+" ago");
+  }
   function start(){
     show("wait");
-    fetch("bans.json",{cache:"no-cache"}).then(function(r){
+    fetch("https://legacymap.jes.earth/bans/bans.json",{cache:"no-cache"}).then(function(r){
       if(!r.ok)throw new Error(r.status);
+      changed=Date.parse(r.headers.get("Last-Modified"));
       return r.json();
     }).then(function(d){
       people=d.players.map(function(p){return {uuid:p[0],name:p[1],low:p[1].toLowerCase(),id:p[0].replace(/-/g,""),items:[]}});
@@ -281,26 +288,12 @@
         it.pl.items.push(it);
         return it;
       });
-      $("sample").hidden=!d.sample;
       $("months").replaceChildren();$("common").replaceChildren();
-      show("view");numbers();charts();draw();
+      show("view");fresh();numbers();charts();draw();
       if(document.activeElement===q)suggest();
     }).catch(function(){show("fail")});
   }
-  // bans.json only changes when a punishment does, so the last good run is what says how fresh it is
-  function fresh(){
-    fetch("https://api.github.com/repos/CielDev/jes-website/actions/workflows/bans.yml/runs?status=success&per_page=1").then(function(r){
-      return r.ok?r.json():null;
-    }).then(function(d){
-      var run=d&&d.workflow_runs&&d.workflow_runs[0];
-      if(!run)return;
-      var t=Date.parse(run.updated_at), tell=function(){
-        var ms=Date.now()-t;
-        $("fresh").textContent=ms<6e4?"Last updated just now":"Last updated "+span(ms)+" ago";
-      };
-      tell();setInterval(tell,6e4);
-    }).catch(function(){});
-  }
   $("retry").onclick=start;
-  start();fresh();
+  setInterval(fresh,6e4);
+  start();
 })();
