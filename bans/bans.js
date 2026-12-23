@@ -6,7 +6,7 @@
   // same numbers and titles as wiki/rules, change both together
   var chapters={1:"Cheating",2:"Behavior",3:"Griefing",4:"Naming"};
   var rules={
-    "1.1":"Cheat clients and other mods","1.2":"Helping others break the rules","1.3":"Bugs and server exploits",
+    "1.1":"Cheats and unfair advantages","1.2":"Helping others break the rules","1.3":"Bugs and server exploits",
     "1.4":"Alt accounts and Bedrock accounts","1.5":"Causing lag or harming the server",
     "2.1":"Traps and teleport kills","2.2":"Stealing, raiding and scamming","2.3":"Spam","2.4":"Unwanted behavior",
     "2.5":"Impersonation","2.6":"AFK","2.7":"Personal information","2.8":"Links","2.9":"Advertising and real-money trading",
