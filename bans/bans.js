@@ -3,6 +3,33 @@
   var kinds={b:"Ban",m:"Mute",w:"Warn",k:"Kick"}, tabs={bans:"b",mutes:"m",warns:"w",kicks:"k"};
   var stat={a:"Active",x:"Expired",r:"Removed"}, filters={active:"a",expired:"x",removed:"r"};
   var all=[], people=[], byUuid={}, hits=[], sel=-1, changed=0;
+  // same numbers and titles as wiki/rules, change both together
+  var chapters={1:"Cheating",2:"Behavior",3:"Griefing",4:"Naming"};
+  var rules={
+    "1.1":"Cheat clients and other mods","1.2":"Helping others break the rules","1.3":"Bugs and server exploits",
+    "1.4":"Alt accounts and Bedrock accounts","1.5":"Causing lag or harming the server",
+    "2.1":"Traps and teleport kills","2.2":"Stealing, raiding and scamming","2.3":"Spam","2.4":"Unwanted behavior",
+    "2.5":"Impersonation","2.6":"AFK","2.7":"Personal information","2.8":"Links","2.9":"Advertising and real-money trading",
+    "2.10":"Global chat","2.11":"Disrupting gameplay","2.12":"Real-life threats",
+    "3":"Griefing","3.1":"Griefing in or around claims","3.2":"Wilderness","3.3":"Town claims","3.4":"Taking blocks",
+    "3.5":"Major terraforming","3.6":"Map art","4.1":"Nation names","4.2":"Town names","4.3":"Player accounts"
+  };
+  // only for reasons without a number, and only when theres no doubt what was meant
+  var words=[
+    ["1.1",/(^|[^a-z-])(cheat(s|ing|er|ers)?|x[ -]?ray(ing|er)?)\b/i],
+    ["2.1",/\b(tp|teleport|portal)[ -]?traps?\b/i],
+    ["2.3",/\bspam(s|med|ming|mer)?\b/i],
+    ["2.4",/\b(slurs?|n[ -]?words?|hate ?speech)\b/i],
+    ["2.9",/\badvertis(e|ed|ing)\b/i],
+    ["3",/\b(grief(s|ed|ing|er)?|upside[ -]?down t('?s)?)\b/i]
+  ];
+  // other ways staff write the title itself, no point showing it twice
+  var said={
+    "1.1":/^cheat(s|ing| clients?( and other mod\w*)?)$/i,"1.2":/^helping others? break (the )?rules$/i,
+    "2.3":/^(chat )?spam(ming)?$/i,"2.9":/^advertising$/i,"3":/^grief(ing)?$/i,"3.1":/^grief(ing)?( (in|around|in or around) claims)?$/i
+  };
+  // 1.21.4, 67.69 and "1.5 hours" arent rules
+  var ruleNo=/(^|[^\d.])([1-4]\.\d{1,2})(?!\d|\.\d|%| ?(?:h|hrs?|hours?|d|days?|m|mins?|minutes?|k)\b)/gi;
   var $=function(id){return document.getElementById(id)};
 
   // names and reasons are typed by players, so text only, never innerHTML
@@ -37,6 +64,28 @@
     }
     return "Under a minute";
   }
+  function rulesOf(s){
+    var got=[], m;
+    ruleNo.lastIndex=0;
+    while(m=ruleNo.exec(s))if(rules[m[2]]&&got.indexOf(m[2])<0)got.push(m[2]);
+    return got.length?got:words.filter(function(w){return w[1].test(s)}).map(function(w){return w[0]});
+  }
+  // whats left of the reason once the tags already say the number and title
+  function note(s,got){
+    // litebans puts this one in when staff dont type a reason
+    if(!s||/^the ban hammer has spoken\W*$/i.test(s))return "No reason given";
+    if(!got.length)return s;
+    s=s.replace(ruleNo,function(all,pre,n){return rules[n]?pre+"\n":all}).replace(/^[1-4] (?=\D)/,"");
+    if(got.indexOf("2.4")>=0)s=s.replace(/\bunwanted behaviou?r\b/gi,"\n");
+    var bits=s.split(/([\n.:;,()\/]+)/), left="";
+    for(var i=0;i<bits.length;i+=2){
+      var b=bits[i].trim();
+      var twice=got.some(function(r){return b.toLowerCase()===rules[r].toLowerCase()||said[r]&&said[r].test(b)});
+      if(!twice)left+=bits[i]+(bits[i+1]||"");
+    }
+    left=left.replace(/\s+/g," ").replace(/^[\s.:;,()\/]+|[\s:;,(\/]+$/g,"");
+    return left.indexOf("(")<0?left.replace(")",""):left;
+  }
   function date(t){return new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
   // the json can be a while old, so time based expiry is decided here
   function state(it){
@@ -45,12 +94,12 @@
   }
 
   function where(){
-    var q=new URLSearchParams(location.search), t=q.get("t"), f=q.get("f");
-    return {p:q.get("p"),t:tabs[t]?t:"",f:filters[f]&&t!=="kicks"?f:"",page:Math.max(1,parseInt(q.get("page"),10)||1)};
+    var q=new URLSearchParams(location.search), t=q.get("t"), f=q.get("f"), r=q.get("r");
+    return {p:q.get("p"),t:tabs[t]?t:"",f:filters[f]&&t!=="kicks"?f:"",r:rules[r]||chapters[r]||r==="none"?r:"",page:Math.max(1,parseInt(q.get("page"),10)||1)};
   }
   function link(o){
     var q=new URLSearchParams();
-    ["p","t","f"].forEach(function(k){if(o[k])q.set(k,o[k])});
+    ["p","t","f","r"].forEach(function(k){if(o[k])q.set(k,o[k])});
     if(o.page>1)q.set("page",o.page);
     var s=q.toString();
     return s?"?"+s:"./";
@@ -78,7 +127,15 @@
     }
     t.appendChild(el("small","",(own?"":kinds[it.kind]+" ")+"#"+it.id));
     who.appendChild(t);
-    li.append(who,el("div","why",it.why||"No reason given"));
+    var why=el("div","why"), txt=note(it.why,it.rules);
+    it.rules.forEach(function(r){
+      var tag=el("a","rule");
+      tag.href="../wiki/rules/#"+(r.length>1?"r"+r.replace(".","-"):"s"+r);
+      tag.append(el("b","",r)," "+rules[r]);
+      why.appendChild(tag);
+    });
+    if(txt)why.appendChild(el("p","",txt));
+    li.append(who,why);
 
     var cell=function(l,v,dim){var c=el("div",dim?"dim":"",v);c.dataset.l=l;li.appendChild(c);return c};
     cell("Date",date(it.time)).title=new Date(it.time).toLocaleString("en-GB");
@@ -149,6 +206,12 @@
     list(hist,pl.items,w,true);
   }
 
+  function broke(it,r){
+    if(r==="none")return !it.rules.length;
+    // a whole chapter covers everything under it
+    return it.rules.some(function(x){return x===r||x.charAt(0)===r});
+  }
+
   function draw(){
     var w=where();
     $("home").hidden=!!w.p;$("player").hidden=!w.p;
@@ -157,10 +220,11 @@
     document.querySelectorAll("#tabs a").forEach(function(a){
       var on=a.dataset.t===w.t;
       a.classList.toggle("on",on);
+      a.href=link({t:a.dataset.t,f:a.dataset.t==="kicks"?"":w.f,r:w.r});
       if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
-    $("filter").value=w.f;$("filter").hidden=w.t==="kicks";
-    list($("list"),all.filter(function(i){return(!w.t||i.kind===tabs[w.t])&&(!w.f||state(i)===filters[w.f])}),w);
+    $("filter").value=w.f;$("filter").hidden=w.t==="kicks";$("rule").value=w.r;
+    list($("list"),all.filter(function(i){return(!w.t||i.kind===tabs[w.t])&&(!w.f||state(i)===filters[w.f])&&(!w.r||broke(i,w.r))}),w);
   }
 
   function numbers(){
@@ -180,13 +244,12 @@
       at[m.getFullYear()+"-"+m.getMonth()]=months.length;
       months.push({d:m,n:0});
     }
-    var why={};
+    var cnt={}, none=0;
     all.forEach(function(it){
       var t=new Date(it.time), x=at[t.getFullYear()+"-"+t.getMonth()];
       if(x!=null)months[x].n++;
-      // "Xray" and "xray " are the same thing
-      var k=it.why.trim().toLowerCase().replace(/[.!]+$/,"");
-      if(k)(why[k]=why[k]||{t:it.why.trim(),n:0}).n++;
+      it.rules.forEach(function(r){cnt[r]=(cnt[r]||0)+1});
+      if(!it.rules.length)none++;
     });
     var max=Math.max.apply(null,months.map(function(m){return m.n}))||1, shown=false;
     months.forEach(function(m){
@@ -198,13 +261,18 @@
       li.append(el("b","",m.n),bar,el("span","",innerWidth<480?s.charAt(0):s));
       $("months").appendChild(li);
     });
-    var top=Object.values(why).sort(function(a,b){return b.n-a.n}).slice(0,6);
+    var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]||(a<b?-1:1)}).slice(0,8);
     top.forEach(function(r){
       var li=el("li"), t=el("div"), bar=el("i");
-      t.append(el("span","",r.t),el("span","",r.n));
-      bar.style.width=r.n/top[0].n*100+"%";
+      t.append(el("span","",r+" "+rules[r]),el("span","",cnt[r]));
+      bar.style.width=cnt[r]/cnt[top[0]]*100+"%";
       li.append(t,bar);$("common").appendChild(li);
     });
+    if(none){
+      var last=el("li","none"), line=el("div");
+      line.append(el("span","","No rule given"),el("span","",none));
+      last.appendChild(line);$("common").appendChild(last);
+    }
   }
 
   var q=$("q"), pop=$("hits");
@@ -265,7 +333,15 @@
     if(!a.closest("#tabs,.nums"))scrollTo(0,0);
     else if(a.closest(".nums"))$("bar").scrollIntoView();
   });
-  $("filter").addEventListener("change",function(){go({t:where().t,f:this.value})});
+  Object.keys(chapters).forEach(function(c){
+    var g=el("optgroup");
+    g.label=c+" "+chapters[c];
+    g.appendChild(new Option("All "+chapters[c].toLowerCase(),c));
+    for(var i=1;rules[c+"."+i];i++)g.appendChild(new Option(c+"."+i+" "+rules[c+"."+i],c+"."+i));
+    $("rule").appendChild(g);
+  });
+  $("rule").appendChild(new Option("No rule given","none"));
+  $("filter").onchange=$("rule").onchange=function(){go({t:where().t,f:$("filter").value,r:$("rule").value})};
   addEventListener("popstate",function(){if(all.length)draw()});
 
   function show(id){["wait","fail","view"].forEach(function(x){$(x).hidden=x!==id})}
@@ -285,6 +361,7 @@
       people=d.players.map(function(p){return {uuid:p[0],name:p[1],low:p[1].toLowerCase(),id:p[0].replace(/-/g,""),items:[]}});
       all=d.rows.map(function(r){
         var it={kind:r[0],id:r[1],pl:people[r[2]],why:r[3],time:r[4],until:r[5],st:r[6]};
+        it.why=(it.why||"").trim();it.rules=rulesOf(it.why);
         it.pl.items.push(it);
         return it;
       });

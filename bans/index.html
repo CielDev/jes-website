@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css?v=10">
 <link rel="stylesheet" href="../studio.css?v=3">
-<link rel="stylesheet" href="bans.css?v=2">
+<link rel="stylesheet" href="bans.css?v=3">
 </head>
 <body>
 
@@ -100,17 +100,20 @@
           <a href="?t=warns" data-go data-t="warns">Warns</a>
           <a href="?t=kicks" data-go data-t="kicks">Kicks</a>
         </div>
+        <div class="sel">
+        <select id="rule" aria-label="Filter by rule"><option value="">Any rule</option></select>
         <select id="filter" aria-label="Filter by status">
           <option value="">Any status</option>
           <option value="active">Active</option>
           <option value="expired">Expired</option>
           <option value="removed">Removed</option>
         </select>
+        </div>
       </div>
       <div id="list"></div>
       <div class="charts">
         <section><h2>Punishments per month</h2><ul class="months" id="months"></ul></section>
-        <section><h2>Most common reasons</h2><ul class="common" id="common"></ul></section>
+        <section><h2>Most broken rules</h2><ul class="common" id="common"></ul></section>
       </div>
     </div>
     <div class="player" id="player" hidden></div>
@@ -141,7 +144,7 @@
 </div>
 
 <script src="../site.js?v=2"></script>
-<script src="bans.js?v=2"></script>
+<script src="bans.js?v=3"></script>
 <script src="../studio.js"></script>
 <script src="../cursor.js"></script>
 </body>
