@@ -1,0 +1,44 @@
+name: bans
+
+on:
+  schedule:
+    # off the full hour, github skips a lot of the :00 runs
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: bans
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --no-save --no-package-lock --ignore-scripts mysql2@3.27.0
+      - run: node scripts/export-bans.js
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASS: ${{ secrets.DB_PASS }}
+      - name: commit if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add bans/bans.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "update bans"
+          git pull -q --rebase
+          git push -q
+          # pushes made with the actions token dont start a pages build on their own
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
